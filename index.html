@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麦老师的传动实验室</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rust:#C0541A;--rl:#F0997B;--rp:#FAECE7;
+  --teal:#1D9E75;--tl:#5DCAA5;--tp:#E1F5EE;
+  --amber:#BA7517;--al:#EF9F27;--ap:#FAEEDA;
+  --blue:#185FA5;--bl:#85B7EB;--bp:#E6F1FB;
+  --purple:#534AB7;--pl:#AFA9EC;--pp:#EEECFB;
+  --green:#2d6e2d;--gp:#e8f5e8;
+  --orange:#8a4a10;--op:#fdf6ee;
+  --sand:#F5F0E8;--sd:#E8E0D0;--sm:#C8BCA8;
+  --ink:#2A2118;--im:#5A4E3A;--il:#8A7E6A;
+  --wh:#FDFAF5;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;}
+header{background:var(--ink);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;flex-wrap:wrap;gap:8px;}
+.logo{font-family:'ZCOOL XiaoWei',serif;font-size:1.3rem;color:var(--wh);}
+.logo span{color:var(--rl);}
+.snav-row{display:flex;gap:3px;flex-wrap:wrap;}
+.snav{padding:5px 10px;border-radius:20px;font-size:11px;cursor:pointer;border:none;background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);transition:all .2s;font-family:inherit;}
+.snav.active{background:var(--rust);color:#fff;font-weight:500;}
+.snav.done{background:rgba(29,158,117,.3);color:var(--tl);}
+main{max-width:940px;margin:0 auto;padding:1.5rem 1.2rem 3rem;}
+.stage{display:none;animation:fi .25s ease;}
+.stage.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.stage-hd{margin-bottom:1.2rem;}
+.stag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:.4rem;}
+.t1{background:var(--bp);color:var(--blue);}
+.t2{background:var(--ap);color:var(--amber);}
+.t3{background:var(--pp);color:var(--purple);}
+.t4{background:var(--rp);color:var(--rust);}
+.t5{background:var(--tp);color:var(--teal);}
+.stitle{font-family:'ZCOOL XiaoWei',serif;font-size:1.65rem;color:var(--ink);margin-bottom:.3rem;}
+.sdesc{font-size:13px;color:var(--im);line-height:1.75;}
+.card{background:var(--wh);border-radius:var(--r);padding:1.1rem 1.35rem;margin-bottom:.9rem;border:1px solid var(--sd);}
+.ctitle{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:.65rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+@media(max-width:600px){.g2{grid-template-columns:1fr;}.g3{grid-template-columns:1fr;}}
+.cbox{border-radius:8px;padding:.85rem 1rem;border:1px solid var(--sd);}
+.cb-blue{background:var(--bp);border-color:var(--bl);}
+.cb-amber{background:var(--ap);border-color:var(--al);}
+.cb-sand{background:var(--sand);border-color:var(--sd);}
+.cbox h5{font-size:13px;font-weight:700;margin-bottom:.35rem;}
+.cbox p{font-size:12.5px;color:var(--im);line-height:1.7;}
+/* LEARN */
+.mech-tabs{display:flex;gap:6px;margin-bottom:.85rem;flex-wrap:wrap;}
+.mech-tab{padding:7px 17px;border-radius:20px;font-size:13px;cursor:pointer;border:1.5px solid var(--sd);background:var(--wh);color:var(--im);transition:all .15s;font-family:inherit;}
+.mech-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.mech-panel{display:none;}
+.mech-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:580px){.mech-panel.active{grid-template-columns:1fr;}}
+.mech-anim{background:var(--sand);border-radius:var(--r);height:178px;overflow:hidden;}
+.mech-anim canvas{display:block;}
+.mech-anim-cap{font-size:11.5px;color:var(--il);text-align:center;margin-top:.4rem;}
+.mech-info h4{font-size:14px;font-weight:700;margin-bottom:.38rem;}
+.mech-info p{font-size:12.5px;color:var(--im);line-height:1.72;margin-bottom:.5rem;}
+.pro-con{display:flex;flex-direction:column;gap:3px;margin-top:.45rem;}
+.pro{font-size:12px;color:var(--teal);}
+.con{font-size:12px;color:var(--rust);}
+.hl-box{border-radius:7px;padding:.5rem .8rem;font-size:12.5px;line-height:1.6;margin-top:.5rem;}
+.hl-amber{background:var(--ap);border-left:3px solid var(--al);color:var(--im);}
+.hl-blue{background:var(--bp);border-left:3px solid var(--bl);color:var(--im);}
+.hl-teal{background:var(--tp);border-left:3px solid var(--tl);color:var(--im);}
+.cmp-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.cmp-table th{background:var(--ink);color:#fff;padding:7px 11px;text-align:left;font-weight:500;}
+.cmp-table td{padding:7px 11px;border-bottom:1px solid var(--sd);color:var(--im);line-height:1.55;}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:nth-child(even) td{background:var(--sand);}
+.badge-sm{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:500;}
+.bs-teal{background:var(--tp);color:var(--teal);}
+.bs-rust{background:var(--rp);color:var(--rust);}
+.task-box{background:var(--ink);border-radius:var(--r);padding:1.1rem 1.35rem;color:#fff;margin-bottom:.9rem;}
+.task-box h4{font-family:'ZCOOL XiaoWei',serif;font-size:1rem;color:var(--al);margin-bottom:.55rem;}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:.38rem;}
+.task-list li{font-size:12.5px;line-height:1.65;display:flex;gap:.45rem;align-items:flex-start;color:rgba(255,255,255,.88);}
+.task-list li::before{content:'▸';color:var(--al);flex-shrink:0;margin-top:1px;}
+.warn-row{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.65rem;}
+.warn-chip{padding:4px 11px;border-radius:20px;font-size:11.5px;background:rgba(239,159,39,.18);color:var(--al);border:1px solid rgba(239,159,39,.32);}
+.focus-chip{padding:4px 11px;border-radius:20px;font-size:11.5px;background:rgba(93,202,165,.18);color:var(--tl);border:1px solid rgba(93,202,165,.32);}
+/* DEVICE */
+.obs-tabs{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;}
+.obs-tab{padding:7px 17px;border-radius:20px;font-size:13px;cursor:pointer;border:1.5px solid var(--sd);background:var(--wh);color:var(--im);transition:all .15s;font-family:inherit;}
+.obs-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.obs-workspace{display:grid;grid-template-columns:132px 1fr;gap:.8rem;margin-bottom:.75rem;}
+@media(max-width:580px){.obs-workspace{grid-template-columns:1fr;}}
+.palette{background:var(--wh);border-radius:var(--r);border:1px solid var(--sd);padding:.75rem;}
+.palette-label{font-size:10.5px;font-weight:700;color:var(--il);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.55rem;}
+.wchip{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:7px;border:1px solid var(--sd);background:var(--wh);margin-bottom:4px;cursor:grab;font-size:11.5px;color:var(--im);transition:all .12s;user-select:none;}
+.wchip:hover{border-color:var(--al);background:var(--ap);}
+.wchip.used{opacity:.28;cursor:not-allowed;pointer-events:none;}
+.wdot{width:24px;height:24px;border-radius:50%;border:2px solid;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;}
+.device-wrap{background:#ede8dd;border-radius:var(--r);border:2px solid var(--sm);overflow:hidden;}
+canvas.dev{display:block;width:100%;touch-action:none;}
+/* DATA */
+.data-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:.7rem;}
+@media(max-width:460px){.data-strip{grid-template-columns:repeat(2,1fr);}}
+.exp-data-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:.7rem;}
+.dc{background:var(--wh);border-radius:8px;padding:.5rem .65rem;border:1px solid var(--sd);}
+.dcv{font-size:19px;font-weight:700;color:var(--ink);}
+.dcl{font-size:10.5px;color:var(--il);margin-top:1px;line-height:1.35;}
+.dc-motor{background:var(--bp);border-color:var(--bl);} .dc-motor .dcv{color:var(--blue);}
+.dc-drive{background:var(--ap);border-color:var(--al);} .dc-drive .dcv{color:var(--amber);}
+.dc-driven{background:var(--tp);border-color:var(--tl);} .dc-driven .dcv{color:var(--teal);}
+.dc-speed{background:var(--pp);border-color:var(--pl);} .dc-speed .dcv{color:var(--purple);}
+.dc-force{background:var(--rp);border-color:var(--rl);} .dc-force .dcv{color:var(--rust);}
+/* VOCAB */
+.vbank-label{font-size:11.5px;font-weight:700;margin-bottom:.38rem;}
+.vbank{display:flex;gap:5px;flex-wrap:wrap;padding:.6rem .8rem;border-radius:8px;border:1.5px dashed var(--sm);}
+.vbank-obs{background:#f2faf2;border-color:#7ab87a;}
+.vbank-guess{background:var(--op);border-color:#d4894a;}
+.vbank-conc{background:var(--pp);border-color:var(--pl);}
+.vtag{padding:4px 11px;border-radius:18px;font-size:12px;cursor:grab;user-select:none;transition:all .12s;display:inline-block;background:var(--wh);border:1.5px solid var(--sd);color:var(--im);}
+.vtag:hover{border-color:var(--amber);color:var(--ink);}
+.vtag-obs{background:#f2faf2;border-color:#7ab87a;color:var(--green);}
+.vtag-guess{background:var(--op);border-color:#d4894a;color:var(--orange);}
+.vtag-conc{background:var(--pp);border-color:var(--pl);color:var(--purple);}
+.vtable{width:100%;border-collapse:collapse;font-size:12.5px;}
+.vtable th{color:#fff;padding:7px 10px;text-align:left;font-weight:500;font-size:12px;}
+.vtable td{padding:6px 8px;border-bottom:1px solid var(--sd);vertical-align:top;}
+.vtable tr:last-child td{border-bottom:none;}
+.dzone{min-height:34px;border-radius:6px;border:1.5px dashed var(--sm);padding:3px 5px;display:flex;flex-wrap:wrap;gap:4px;transition:all .15s;}
+.dzone.zobs{background:#f0f8f0;border-color:#a8d8a8;}
+.dzone.zguess{background:var(--op);border-color:#e8b88a;}
+.dzone.zconc{background:var(--pp);border-color:var(--pl);}
+.dzone.over{border-color:var(--amber);background:var(--ap);}
+.dtag{padding:3px 8px;border-radius:12px;font-size:11.5px;display:flex;align-items:center;gap:3px;}
+.dtag-obs{background:#e0f2e0;border:1px solid #7ab87a;color:var(--green);}
+.dtag-guess{background:#fdebd0;border:1px solid #d4894a;color:var(--orange);}
+.dtag-conc{background:var(--pp);border:1px solid var(--pl);color:var(--purple);}
+.dtag .rm{cursor:pointer;font-size:9px;opacity:.55;padding:0 1px;}
+.dtag .rm:hover{opacity:1;}
+/* RECORDS */
+.rec-table-wrap{overflow-x:auto;margin-top:.8rem;}
+.rec-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.rec-table th{background:var(--ink);color:#fff;padding:7px 10px;text-align:center;font-size:12px;font-weight:500;}
+.rec-table td{padding:6px 10px;border-bottom:1px solid var(--sd);text-align:center;color:var(--im);}
+.rec-table tr:last-child td{border-bottom:none;}
+.rec-table tr:nth-child(even) td{background:var(--sand);}
+.rec-table .hi{color:var(--rust);font-weight:500;}
+/* TEST */
+.test-tabs{display:flex;gap:6px;margin-bottom:.8rem;}
+.ttab{padding:6px 16px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid var(--sd);background:var(--wh);color:var(--im);transition:all .15s;font-family:inherit;}
+.ttab.active{background:var(--rust);color:#fff;border-color:var(--rust);}
+.tsummary{font-size:12.5px;color:var(--im);background:var(--sand);border-radius:8px;padding:.5rem .85rem;margin-bottom:.75rem;line-height:1.65;}
+#test-canvas{display:block;width:100%;border-radius:var(--r);}
+.tresult{margin-top:.65rem;font-size:13px;color:var(--im);line-height:1.75;background:var(--sand);border-radius:8px;padding:.65rem .9rem;display:none;}
+/* GEAR SELECT */
+.gsel-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.75rem 0;}
+.gsel-label{font-size:12px;color:var(--il);margin-bottom:.4rem;font-weight:500;}
+.gsel-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.gsel-btn{padding:5px 12px;border-radius:18px;border:1.5px solid var(--sd);background:var(--wh);font-size:12px;cursor:pointer;color:var(--im);font-family:inherit;transition:all .12s;}
+.gsel-btn.active{background:var(--tp);border-color:var(--teal);color:var(--teal);font-weight:500;}
+.mtype-row{display:flex;gap:.7rem;flex-wrap:wrap;}
+.mtype-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:.7rem 1rem;border-radius:var(--r);border:2px solid var(--sd);background:var(--wh);cursor:pointer;font-family:inherit;transition:all .15s;min-width:120px;}
+.mtype-btn:hover{border-color:var(--tl);background:var(--tp);}
+.mtype-btn.active{border-color:var(--teal);background:var(--tp);}
+.mtype-btn .mi{font-size:20px;} .mtype-btn .mn{font-size:13px;font-weight:700;color:var(--ink);} .mtype-btn .md{font-size:11px;color:var(--il);text-align:center;}
+/* BUILD */
+.guide-hd{background:var(--ink);border-radius:var(--r);padding:1.1rem 1.35rem;margin-bottom:.9rem;color:#fff;}
+.gh-title{font-family:'ZCOOL XiaoWei',serif;font-size:1.05rem;margin-bottom:.35rem;}
+.badgerow{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem;}
+.bdg{padding:4px 12px;border-radius:18px;font-size:11.5px;font-weight:500;}
+.bdg-r{background:var(--rust);color:#fff;} .bdg-t{background:var(--teal);color:#fff;} .bdg-a{background:var(--al);color:var(--ink);}
+.safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem;}
+@media(max-width:500px){.safety-grid{grid-template-columns:1fr;}}
+.si{border-radius:8px;padding:.65rem .85rem;font-size:12px;display:flex;gap:.5rem;align-items:flex-start;line-height:1.6;}
+.si-warn{background:#FFF8E1;border:1px solid #FFD54F;color:#795548;}
+.si-tip{background:var(--tp);border:1px solid var(--tl);color:var(--teal);}
+.step-item{display:flex;gap:.8rem;margin-bottom:.8rem;align-items:flex-start;}
+.snum{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.sbody h4{font-size:13px;font-weight:700;margin-bottom:.2rem;}
+.sbody p{font-size:12.5px;color:var(--im);line-height:1.65;}
+.stip{font-size:11.5px;color:var(--teal);margin-top:.25rem;}
+.pcl{display:flex;align-items:center;gap:8px;padding:.4rem .7rem;border-radius:7px;background:var(--sand);font-size:12.5px;color:var(--im);margin-bottom:4px;cursor:pointer;transition:background .15s;}
+.pcl input{accent-color:var(--teal);width:14px;height:14px;cursor:pointer;flex-shrink:0;}
+.pcl.checked{background:var(--tp);color:var(--teal);}
+.no-cfg{background:var(--ap);border-radius:var(--r);padding:1.4rem;text-align:center;font-size:13.5px;color:var(--im);}
+.btn-p{padding:8px 20px;border-radius:8px;background:var(--rust);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-p:hover{background:var(--rl);}
+.btn-p:disabled{opacity:.35;cursor:not-allowed;}
+.btn-s{padding:8px 16px;border-radius:8px;background:var(--wh);color:var(--im);font-size:13px;border:1px solid var(--sd);cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-s:hover{background:var(--sand);}
+.abar{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.85rem;}
+
+/* stage lock overlay */
+.stage-locked{position:relative;pointer-events:none;}
+.stage-locked::after{content:'⚠️ 请先完成上一阶段再进入此阶段';position:absolute;inset:0;background:rgba(245,240,232,.92);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--amber);border-radius:var(--r);z-index:10;pointer-events:none;padding:2rem;text-align:center;}
+.snav.locked{opacity:.38;cursor:not-allowed !important;}
+
+/* password overlay */
+#pwd-overlay{position:fixed;inset:0;background:rgba(42,33,24,.85);z-index:500;display:flex;align-items:center;justify-content:center;}
+.pwd-box{background:var(--wh);border-radius:16px;padding:2rem 2.5rem;text-align:center;max-width:320px;box-shadow:0 12px 40px rgba(0,0,0,.3);}
+.pwd-box .pb-icon{font-size:36px;margin-bottom:.5rem;}
+.pwd-box h3{font-family:'ZCOOL XiaoWei',serif;font-size:1.2rem;color:var(--ink);margin-bottom:.35rem;}
+.pwd-box p{font-size:12.5px;color:var(--im);line-height:1.65;margin-bottom:1rem;}
+.pwd-input{width:100%;padding:10px 14px;border:2px solid var(--sd);border-radius:8px;font-size:20px;text-align:center;letter-spacing:.3em;font-family:inherit;color:var(--ink);outline:none;margin-bottom:.6rem;}
+.pwd-input:focus{border-color:var(--amber);}
+.pwd-err{font-size:12.5px;color:var(--rust);min-height:18px;margin-bottom:.5rem;}
+.pwd-btn{padding:9px 28px;border-radius:8px;background:var(--rust);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:inherit;}
+.pwd-btn:hover{background:var(--rl);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🚀 <span>麦老师的</span>传动实验室</div>
+  <div class="snav-row">
+    <button class="snav active" onclick="goStage(0)" id="sn0">① 学习与任务</button>
+    <button class="snav" onclick="goStage(1)" id="sn1">② 观察实验</button>
+    <button class="snav" onclick="goStage(2)" id="sn2">③ 探究实验</button>
+    <button class="snav" onclick="goStage(3)" id="sn3">④ 仿真测试 🔒</button>
+    <button class="snav" onclick="goStage(4)" id="sn4">⑤ 搭建指南</button>
+  </div>
+</header>
+<main>
+
+<!-- ════ S1: LEARN ════ -->
+<div class="stage active" id="s0">
+  <div class="stage-hd">
+    <div class="stag t1">第一阶段 · 学习与任务发布</div>
+    <div class="stitle">小小工程师们，出发前先学习！</div>
+    <div class="sdesc">在动手之前，先了解传动机构的基本概念，然后接受你的探究任务。</div>
+  </div>
+
+  <!-- 核心概念 -->
+  <div class="card">
+    <div class="ctitle">🔑 先搞清楚这几个概念</div>
+    <div class="cbox cb-blue" style="margin-bottom:.8rem;">
+      <h5>⚙️ 什么是传动机构？</h5>
+      <p><strong>传动机构</strong>是把动力从一个地方传递到另一个地方的装置，它可以改变转速和力量之间的关系，让车轮以合适的速度和力量行驶。</p>
+      <p style="margin-top:.45rem;">祝融号火星车所在的乌托邦平原南部，虽然地势相对平坦，但遍布砾石，仍有许多凸起和坑洼。小小工程师们需要合理选择传动机构，让火星车平稳有力地行驶！</p>
+    </div>
+    <div class="g3">
+      <div class="cbox cb-amber">
+        <h5>🔵 主动轮</h5>
+        <p>接在电机上，由电机带动旋转，是动力的<strong>"输出方"</strong>。</p>
+      </div>
+      <div class="cbox cb-amber">
+        <h5>🟢 从动轮</h5>
+        <p>被主动轮带动旋转，连接车轮，是动力的<strong>"接收方"</strong>。两轮大小关系影响转速快慢。</p>
+      </div>
+      <div class="cbox cb-sand">
+        <h5>💡 转速（rpm）</h5>
+        <p>每分钟旋转的圈数。转速越高，轮子转越快。实验电机固定为 <strong>125 rpm</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 两种传动方式 -->
+  <div class="card">
+    <div class="ctitle">🎬 两种传动方式（点击切换，观看动画）</div>
+    <div class="mech-tabs">
+      <button class="mech-tab active" onclick="switchLearnMech('belt')" id="lt-belt">🔗 皮带传动</button>
+      <button class="mech-tab" onclick="switchLearnMech('gear')" id="lt-gear">⚙️ 齿轮传动</button>
+    </div>
+    <div class="mech-panel active" id="lp-belt">
+      <div>
+        <div class="mech-anim"><canvas id="lc-belt" width="300" height="178"></canvas></div>
+        <div class="mech-anim-cap">皮带连接，两轮同向旋转</div>
+      </div>
+      <div class="mech-info">
+        <h4>皮带传动</h4>
+        <p>用皮带连接两轮，皮带绷紧后传递动力，两轮<strong>同向</strong>旋转，可以保持一定距离。</p>
+        <div class="pro-con">
+          <span class="pro">✅ 可隔距传动，有减震效果</span>
+          <span class="con">❌ 皮带可能松动或打滑</span>
+        </div>
+        <div class="hl-box hl-blue"><strong>经典例子：</strong>洗衣机滚筒（电机通过皮带驱动滚筒）、缝纫机踏板传动。皮带柔韧有弹性，能吸收震动，适合两轴较远的场合。</div>
+      </div>
+    </div>
+    <div class="mech-panel" id="lp-gear">
+      <div>
+        <div class="mech-anim"><canvas id="lc-gear" width="300" height="178"></canvas></div>
+        <div class="mech-anim-cap">齿轮咬合，两轮反向旋转</div>
+      </div>
+      <div class="mech-info">
+        <h4>齿轮传动</h4>
+        <p>两齿轮的"齿"互相<strong>咬合（啮合）</strong>，精确传递动力，不会打滑。两轮<strong>反向</strong>旋转。</p>
+        <div class="pro-con">
+          <span class="pro">✅ 精确可靠，承力大，不打滑</span>
+          <span class="con">❌ 需要精确安装，制造成本较高</span>
+        </div>
+        <div class="hl-box hl-teal"><strong>经典例子：</strong>自行车变速器（多个齿轮切换省力或加速）、机械手表（多组微型齿轮精确计时）、汽车变速箱。齿轮传动精确可靠，广泛用于需要精确传力的机械。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 对比表 -->
+  <div class="card">
+    <div class="ctitle">📊 两种传动方式对比</div>
+    <table class="cmp-table">
+      <thead><tr><th>传动方式</th><th>原理</th><th>旋转方向</th><th>优点</th><th>缺点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>🔗 皮带传动</strong></td><td>皮带张力</td><td><span class="badge-sm bs-teal">同向</span></td><td>隔距传动，有减震</td><td>皮带易松动断裂</td></tr>
+        <tr><td><strong>⚙️ 齿轮传动</strong></td><td>齿轮咬合</td><td><span class="badge-sm bs-rust">反向</span></td><td>精确可靠，承力大</td><td>安装精度要求高</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 任务发布 -->
+  <div class="task-box">
+    <h4>📋 今日探究任务</h4>
+    <ul class="task-list">
+      <li>在 <strong style="white-space:nowrap;">观察实验</strong> 中，分别用皮带传动和齿轮传动，拖拽不同大小的轮子，观察主动轮、从动轮的转速和车速变化，填写观察记录。</li>
+      <li>在 <strong style="white-space:nowrap;">探究实验</strong> 中，测量不同轮子组合下的拉力大小，每测一次自动记录数据，整理后找出规律并填写实验结论。</li>
+      <li>在 <strong style="white-space:nowrap;">仿真测试</strong> 中，选定传动方式和轮子规格，模拟火星车在不同地表的行驶表现。</li>
+      <li>根据 <strong style="white-space:nowrap;">搭建指南</strong>，动手搭建真实的火星车模型，完成最终挑战！</li>
+    </ul>
+    <div class="warn-row">
+      <span class="warn-chip">⚠️ 每次实验后认真记录数据</span>
+      <span class="warn-chip">⚠️ 做实验时注意控制变量</span>
+    </div>
+    <div class="warn-row">
+      <span class="focus-chip">🔍 重点观察：从动轮转速快了还是慢了？</span>
+      <span class="focus-chip">🔍 重点探究：拉力大小和轮子大小有什么关系？</span>
+    </div>
+  </div>
+
+  <div style="text-align:right;">
+    <button class="btn-p" onclick="goStage(1)">明白了，开始观察实验 →</button>
+  </div>
+</div>
+
+
+<!-- ════ S2: OBSERVE ════ -->
+<div class="stage" id="s1">
+  <div class="stage-hd">
+    <div class="stag t2">第二阶段 · 观察实验</div>
+    <div class="stitle">拖拽轮子，观察转速变化</div>
+    <div class="sdesc">分别用皮带传动和齿轮传动，拖入不同大小的轮子，读取转速和车速数据，填写下方观察记录表。</div>
+  </div>
+  <div class="card" style="background:var(--bp);border-color:var(--bl);">
+    <div class="ctitle" style="color:var(--blue);">🔍 带着这三个问题做实验</div>
+    <div class="g3">
+      <div style="background:var(--wh);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--bl);"><div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:.2rem;">❶ 主动轮小，从动轮大</div><div style="font-size:12px;color:var(--im);line-height:1.6;">从动轮和车轮转得快了还是慢了？</div></div>
+      <div style="background:var(--wh);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--bl);"><div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:.2rem;">❷ 两轮大小相同</div><div style="font-size:12px;color:var(--im);line-height:1.6;">从动轮转速和主动轮一样吗？</div></div>
+      <div style="background:var(--wh);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--bl);"><div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:.2rem;">❸ 主动轮大，从动轮小</div><div style="font-size:12px;color:var(--im);line-height:1.6;">转速和❶有什么不同？</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">⚙️ 选择传动方式，拖入轮子开始观察</div>
+    <div class="obs-tabs">
+      <button class="obs-tab active" onclick="switchObs('belt')" id="obt-belt">🔗 皮带传动</button>
+      <button class="obs-tab" onclick="switchObs('gear')" id="obt-gear">⚙️ 齿轮传动</button>
+    </div>
+    <div class="obs-workspace">
+      <div class="palette"><div class="palette-label">零件库</div><div id="obs-pal"></div><button class="btn-s" style="width:100%;font-size:11.5px;padding:5px;margin-top:.5rem;" onclick="clearObs()">🗑 清空</button></div>
+      <div><div class="device-wrap"><canvas id="obs-cv" class="dev" height="260"></canvas></div></div>
+    </div>
+    <div class="data-strip">
+      <div class="dc dc-motor"><div class="dcv">125</div><div class="dcl">电机转速<br>(rpm，固定)</div></div>
+      <div class="dc dc-drive"><div class="dcv" id="od-drive">—</div><div class="dcl">主动轮转速<br>(rpm)</div></div>
+      <div class="dc dc-driven"><div class="dcv" id="od-driven">—</div><div class="dcl">从动轮转速<br>(rpm) ★</div></div>
+      <div class="dc dc-speed"><div class="dcv" id="od-speed">—</div><div class="dcl">模型车速度<br>(cm/s)</div></div>
+    </div>
+    <div style="font-size:11.5px;color:var(--il);margin-top:.4rem;">★ 车轮直径 35mm；点击装置中的轮子可将其移除。</div>
+  </div>
+  <div class="card">
+    <div class="ctitle">📋 观察记录表</div>
+    <div class="g2" style="margin-bottom:.75rem;">
+      <div>
+        <div class="vbank-label" style="color:var(--green);">🟢 观察到的现象（事实）</div>
+        <div class="vbank vbank-obs" id="vb-obs">
+          <span class="vtag vtag-obs" draggable="true" data-word="从动轮转速变快" data-mx="dspd" data-tp="obs">从动轮转速变快</span>
+          <span class="vtag vtag-obs" draggable="true" data-word="从动轮转速不变" data-mx="dspd" data-tp="obs">从动轮转速不变</span>
+          <span class="vtag vtag-obs" draggable="true" data-word="从动轮转速变慢" data-mx="dspd" data-tp="obs">从动轮转速变慢</span>
+          <span class="vtag vtag-obs" draggable="true" data-word="车速变快" data-mx="cspd" data-tp="obs">车速变快</span>
+          <span class="vtag vtag-obs" draggable="true" data-word="车速不变" data-mx="cspd" data-tp="obs">车速不变</span>
+          <span class="vtag vtag-obs" draggable="true" data-word="车速变慢" data-mx="cspd" data-tp="obs">车速变慢</span>
+        </div>
+      </div>
+      <div>
+        <div class="vbank-label" style="color:var(--orange);">🟠 我们的猜测（待下阶段验证）</div>
+        <div class="vbank vbank-guess" id="vb-guess">
+          <span class="vtag vtag-guess" draggable="true" data-word="可能力量变大" data-mx="force" data-tp="guess">可能力量变大</span>
+          <span class="vtag vtag-guess" draggable="true" data-word="可能力量不变" data-mx="force" data-tp="guess">可能力量不变</span>
+          <span class="vtag vtag-guess" draggable="true" data-word="可能力量变小" data-mx="force" data-tp="guess">可能力量变小</span>
+          <span class="vtag vtag-guess" draggable="true" data-word="适合越过障碍物" data-mx="scene" data-tp="guess">适合越过障碍物</span>
+          <span class="vtag vtag-guess" draggable="true" data-word="适合快速平地行驶" data-mx="scene" data-tp="guess">适合快速平地行驶</span>
+        </div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="vtable">
+        <thead><tr><th style="background:var(--ink);width:20%;">轮子组合</th><th style="background:var(--green);width:40%;">🟢 观察到的现象</th><th style="background:var(--orange);width:40%;">🟠 我们的猜测</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500;line-height:1.6;">主动轮<strong>小</strong><br>从动轮<strong>大</strong></td><td><div class="dzone zobs" id="oz-sb-obs" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'oz-sb-obs','obs')"></div></td><td><div class="dzone zguess" id="oz-sb-gss" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'oz-sb-gss','guess')"></div></td></tr>
+          <tr><td style="font-weight:500;line-height:1.6;">两轮<strong>大小相同</strong></td><td><div class="dzone zobs" id="oz-eq-obs" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'oz-eq-obs','obs')"></div></td><td><div class="dzone zguess" id="oz-eq-gss" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'oz-eq-gss','guess')"></div></td></tr>
+          <tr><td style="font-weight:500;line-height:1.6;">主动轮<strong>大</strong><br>从动轮<strong>小</strong></td><td><div class="dzone zobs" id="oz-bs-obs" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'oz-bs-obs','obs')"></div></td><td><div class="dzone zguess" id="oz-bs-gss" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'oz-bs-gss','guess')"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="abar"><button class="btn-p" onclick="goStage(2)">进入探究实验 →</button><button class="btn-s" onclick="clearObs()">重新观察</button></div>
+</div>
+
+<!-- ════ S3: EXPERIMENT ════ -->
+<div class="stage" id="s2">
+  <div class="stage-hd">
+    <div class="stag t3">第三阶段 · 探究实验</div>
+    <div class="stitle">测量拉力，寻找规律</div>
+    <div class="sdesc">用皮带传动或齿轮传动，尝试不同大小的轮子组合，测量拉力。每次点击"记录本次数据"后保存到记录表，整理后找出规律。</div>
+  </div>
+  <div class="card" style="background:var(--pp);border-color:var(--pl);">
+    <div class="ctitle" style="color:var(--purple);">💡 探究提示——控制变量法</div>
+    <p style="font-size:12.5px;color:var(--im);line-height:1.72;">要找出"轮子大小"与"拉力"的关系，每次实验时要<strong>只改变一个条件</strong>——比如固定主动轮，只换从动轮；或者固定从动轮，只换主动轮。这样才能看出规律！<br><strong>别担心</strong>，随便测也没关系——测完后点击"一键整理数据"，系统会帮你按控制变量的逻辑排序，方便发现规律。</p>
+  </div>
+  <div class="card">
+    <div class="obs-tabs">
+      <button class="obs-tab active" onclick="switchExp('belt')" id="ebt-belt">🔗 皮带传动</button>
+      <button class="obs-tab" onclick="switchExp('gear')" id="ebt-gear">⚙️ 齿轮传动</button>
+    </div>
+    <div class="obs-workspace">
+      <div class="palette"><div class="palette-label">零件库</div><div id="exp-pal"></div><button class="btn-s" style="width:100%;font-size:11.5px;padding:5px;margin-top:.5rem;" onclick="clearExp()">🗑 清空</button></div>
+      <div><div class="device-wrap"><canvas id="exp-cv" class="dev" height="260"></canvas></div></div>
+    </div>
+    <div class="exp-data-strip">
+      <div class="dc dc-motor"><div class="dcv">125</div><div class="dcl">电机转速 (rpm)</div></div>
+      <div class="dc dc-driven"><div class="dcv" id="ed-driven">—</div><div class="dcl">从动轮转速 (rpm)</div></div>
+      <div class="dc dc-force"><div class="dcv" id="ed-force">—</div><div class="dcl">弹簧拉力计 (N)</div></div>
+    </div>
+    <div style="margin-top:.7rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
+      <button class="btn-p" id="btn-record" onclick="recordExp()" disabled style="background:var(--purple);">📝 记录本次数据</button>
+      <span style="font-size:12px;color:var(--il);">已记录：<strong id="rec-count">皮带0/10，齿轮0/10</strong></span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">📊 实验记录表</div>
+    <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.65rem;flex-wrap:wrap;">
+      <button class="btn-s" onclick="sortRec()" style="font-size:12px;padding:6px 14px;">🔀 一键整理数据</button>
+      <span style="font-size:12px;color:var(--il);">按"主动轮固定，从动轮由小到大"排序，便于发现规律</span>
+      <button class="btn-s" onclick="clearRec()" style="font-size:12px;padding:6px 14px;margin-left:auto;">🗑 清空</button>
+    </div>
+    <div class="rec-table-wrap">
+      <table class="rec-table">
+        <thead><tr><th>次数</th><th>传动方式</th><th>主动轮</th><th>从动轮</th><th>从动轮转速(rpm)</th><th>拉力(N)</th></tr></thead>
+        <tbody id="rec-tbody"><tr><td colspan="6" style="color:var(--il);font-style:italic;padding:.9rem;">暂无数据——拖入轮子后点击"记录本次数据"</td></tr></tbody>
+      </table>
+    </div>
+    <div id="rule-box" style="display:none;margin-top:.9rem;">
+      <div style="background:var(--ap);border-left:3px solid var(--al);border-radius:0 8px 8px 0;padding:.65rem .9rem;font-size:13px;color:var(--im);line-height:2.0;margin-bottom:.55rem;">
+        <strong>🔍 皮带传动规律：</strong> 主动轮固定，从动轮越
+        <select id="rl-belt-sz" style="font-family:inherit;font-size:12px;border:1px solid var(--sm);border-radius:4px;padding:2px 5px;"><option value="">选</option><option>大</option><option>小</option></select>，
+        拉力越<select id="rl-belt-fo" style="font-family:inherit;font-size:12px;border:1px solid var(--sm);border-radius:4px;padding:2px 5px;"><option value="">选</option><option>大</option><option>小</option></select>，
+        车速越<select id="rl-belt-sp" style="font-family:inherit;font-size:12px;border:1px solid var(--sm);border-radius:4px;padding:2px 5px;"><option value="">选</option><option>快</option><option>慢</option></select>。
+      </div>
+      <div style="background:var(--ap);border-left:3px solid var(--al);border-radius:0 8px 8px 0;padding:.65rem .9rem;font-size:13px;color:var(--im);line-height:2.0;">
+        <strong>🔍 齿轮传动规律：</strong> 主动轮固定，从动轮越
+        <select id="rl-gear-sz" style="font-family:inherit;font-size:12px;border:1px solid var(--sm);border-radius:4px;padding:2px 5px;"><option value="">选</option><option>大</option><option>小</option></select>，
+        拉力越<select id="rl-gear-fo" style="font-family:inherit;font-size:12px;border:1px solid var(--sm);border-radius:4px;padding:2px 5px;"><option value="">选</option><option>大</option><option>小</option></select>，
+        车速越<select id="rl-gear-sp" style="font-family:inherit;font-size:12px;border:1px solid var(--sm);border-radius:4px;padding:2px 5px;"><option value="">选</option><option>快</option><option>慢</option></select>。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">📝 实验结论——拖拽关键词完成填空</div>
+    <div style="font-size:12.5px;color:var(--il);margin-bottom:.65rem;">从下方词汇库拖入空格，注意有干扰选项，结合实验数据认真选择。</div>
+    <div class="vbank vbank-conc" style="margin-bottom:.8rem;" id="vb-conc">
+      <span class="vtag vtag-conc" draggable="true" data-word="从动轮比主动轮大" data-mx="c4" data-tp="conc">从动轮比主动轮大</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="从动轮比主动轮小" data-mx="c4x" data-tp="conc">从动轮比主动轮小</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="两轮一样大" data-mx="c4y" data-tp="conc">两轮一样大</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="变大" data-mx="c1" data-tp="conc">变大</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="变小" data-mx="c1x" data-tp="conc">变小</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="不变" data-mx="c1y" data-tp="conc">不变</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="越大" data-mx="c3" data-tp="conc">越大</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="越小" data-mx="c3x" data-tp="conc">越小</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="越快" data-mx="c2" data-tp="conc">越快</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="越慢" data-mx="c2x" data-tp="conc">越慢</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="快" data-mx="cx1" data-tp="conc">快</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="慢" data-mx="cx2" data-tp="conc">慢</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="大" data-mx="cx3" data-tp="conc">大</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="小" data-mx="cx4" data-tp="conc">小</span>
+      <span class="vtag vtag-conc" draggable="true" data-word="一样" data-mx="cx5" data-tp="conc">一样</span>
+    </div>
+    <div style="background:var(--sand);border-radius:8px;padding:.85rem 1rem;font-size:13px;color:var(--im);line-height:2.4;">
+      <strong>结论一：</strong> 当
+      <span class="dzone zconc" id="cz1" style="display:inline-flex;min-width:150px;min-height:28px;vertical-align:middle;" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'cz1','conc')"></span>
+      时，从动轮转速比主动轮
+      <span class="dzone zconc" id="cz2" style="display:inline-flex;min-width:60px;min-height:28px;vertical-align:middle;" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'cz2','conc')"></span>
+      ，拉力
+      <span class="dzone zconc" id="cz3" style="display:inline-flex;min-width:60px;min-height:28px;vertical-align:middle;" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'cz3','conc')"></span>
+      。<br>
+      <strong>结论二：</strong> 从动轮与主动轮的大小比值越大，拉力
+      <span class="dzone zconc" id="cz4" style="display:inline-flex;min-width:60px;min-height:28px;vertical-align:middle;" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'cz4','conc')"></span>
+      ，车速
+      <span class="dzone zconc" id="cz5" style="display:inline-flex;min-width:60px;min-height:28px;vertical-align:middle;" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'cz5','conc')"></span>
+      。
+    </div>
+  </div>
+  <div class="abar"><button class="btn-p" onclick="goStage(3)">进入仿真测试 →</button></div>
+</div>
+
+<!-- ════ S4: TEST ════ -->
+<div class="stage" id="s3">
+  <div class="stage-hd">
+    <div class="stag t4">第四阶段 · 仿真测试</div>
+    <div class="stitle">选定方案，模拟行驶</div>
+    <div class="sdesc">选定传动方式和轮子规格，进行虚拟行驶测试。注意：仿真和实际情况会有差距！</div>
+  </div>
+  <div class="card">
+    <div class="ctitle">✅ 选定你们小组的传动方案</div>
+    <div style="margin-bottom:.75rem;">
+      <div style="font-size:12.5px;color:var(--im);margin-bottom:.5rem;">第一步：选择传动方式</div>
+      <div class="mtype-row">
+        <button class="mtype-btn" onclick="selectMtype('belt')" id="mt-belt"><span class="mi">🔗</span><span class="mn">皮带传动</span><span class="md">隔距，有减震</span></button>
+        <button class="mtype-btn" onclick="selectMtype('gear')" id="mt-gear"><span class="mi">⚙️</span><span class="mn">齿轮传动</span><span class="md">精确，不打滑</span></button>
+      </div>
+    </div>
+    <div id="gsel-area" style="display:none;">
+      <div style="font-size:12.5px;color:var(--im);margin-bottom:.5rem;">第二步：选择主动轮和从动轮规格</div>
+      <div class="gsel-grid">
+        <div><div class="gsel-label">主动轮规格</div><div class="gsel-btns" id="gs-drive"></div></div>
+        <div><div class="gsel-label">从动轮规格</div><div class="gsel-btns" id="gs-driven"></div></div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--il);margin-top:.4rem;" id="gsel-hint">请先选择传动方式</div>
+  </div>
+  <div class="card">
+    <div class="tsummary" id="tsummary">尚未选定方案，请在上方选择。</div>
+    <div class="test-tabs">
+      <button class="ttab active" onclick="switchTest('flat')" id="tt-f">🏜 平地行驶</button>
+      <button class="ttab" onclick="switchTest('bump')" id="tt-b">🪨 起伏地表</button>
+    </div>
+    <canvas id="test-canvas" height="220"></canvas>
+    <div class="tresult" id="tresult"></div>
+  </div>
+  <div class="card" style="background:var(--ap);border-color:var(--al);">
+    <div class="ctitle" style="color:var(--amber);">⚠️ 仿真与现实的差距——搭建后注意对比</div>
+    <div class="g2">
+      <div style="font-size:12px;color:var(--im);line-height:1.75;">🔧 <strong>摩擦损耗：</strong>轴承和接触面都会消耗动力<br>⚖️ <strong>车身重量：</strong>实际车身比仿真更重<br>📐 <strong>安装误差：</strong>不精确安装会降低效率</div>
+      <div style="font-size:12px;color:var(--im);line-height:1.75;">🪨 <strong>地面阻力：</strong>砾石地面比光滑地面阻力大<br>🔋 <strong>电池电压：</strong>实验用3V（2节5号电池），N20电机额定3V，与仿真125rpm基本吻合；但电量不足时转速会下降<br>🌡️ <strong>温度影响：</strong>皮带低温下更容易打滑</div>
+    </div>
+  </div>
+  <div class="abar">
+    <button class="btn-p" onclick="runTest()">▶ 开始测试</button>
+    <button class="btn-s" onclick="resetTest()">↺ 重置</button>
+    <button class="btn-p" style="background:var(--teal);" onclick="goStage(4)">查看搭建指南 →</button>
+  </div>
+</div>
+
+<!-- ════ S5: BUILD ════ -->
+<div class="stage" id="s4">
+  <div class="stage-hd">
+    <div class="stag t5">第五阶段 · 搭建指南</div>
+    <div class="stitle">动手实物搭建</div>
+    <div class="sdesc">根据你们在第四阶段选定的方案，按照以下步骤搭建真实的火星车模型。</div>
+  </div>
+  <div id="guide-content"></div>
+</div>
+
+<!-- Password overlay for stage 4 -->
+<div id="pwd-overlay" style="display:none;">
+  <div class="pwd-box">
+    <div class="pb-icon">🔒</div>
+    <h3>输入课堂密码</h3>
+    <p>这个阶段需要等所有小组都完成前面的实验，老师会告诉你们密码！</p>
+    <input class="pwd-input" id="pwd-input" type="password" maxlength="6" placeholder="···" oninput="clearPwdErr()" onkeydown="if(event.key==='Enter')checkPwd()">
+    <div class="pwd-err" id="pwd-err"></div>
+    <button class="pwd-btn" onclick="checkPwd()">确认</button>
+  </div>
+</div>
+</main>
+
+<script>
+const MOTOR_RPM=125, WHEEL_D=40, WHEEL_C=Math.PI*WHEEL_D/10, BASE_F=1.2;
+const WHEELS={
+  belt:[
+    {id:'b1',label:'φ6mm', r:7,  col:'#B5D4F4',scol:'#185FA5',size:6},
+    {id:'b2',label:'φ13mm',r:14, col:'#EF9F27',scol:'#BA7517',size:13},
+    {id:'b3',label:'φ17mm',r:19, col:'#5DCAA5',scol:'#0F6E56',size:17},
+    {id:'b4',label:'φ24mm',r:26, col:'#F0997B',scol:'#C0541A',size:24},
+    {id:'b5',label:'φ30mm',r:33, col:'#AFA9EC',scol:'#534AB7',size:30},
+    {id:'b6',label:'φ36mm',r:40, col:'#97C459',scol:'#3B6D11',size:36},
+  ],
+  gear:[
+    {id:'g1',label:'10T',r:12,col:'#F0997B',scol:'#C0541A',teeth:10},
+    {id:'g2',label:'14T',r:12,col:'#EF9F27',scol:'#BA7517',teeth:14},
+    {id:'g3',label:'18T',r:13,col:'#97C459',scol:'#3B6D11',teeth:18},
+    {id:'g4',label:'50T',r:35,col:'#5DCAA5',scol:'#0F6E56',teeth:50},
+    {id:'g5',label:'56T',r:39,col:'#85B7EB',scol:'#185FA5',teeth:56},
+    {id:'g6',label:'74T',r:52,col:'#AFA9EC',scol:'#534AB7',teeth:74},
+  ]
+};
+let currentStage=0,doneStages=new Set([0]);
+let obsMode='belt',obsSlot=[null,null],obsAngles=[0,0],obsAnimId=null,obsCW=0;
+let expMode='belt',expSlot=[null,null],expAngles=[0,0],expAnimId=null,expCW=0;
+let expRecs=[],expRecN=0;
+let selMtype=null,selDrive=null,selDriven=null;
+let testMode='flat',testAnim=null,testPhase='idle',testProg=0,crashPh=0;
+let dragW=null,dragMx=null,dragTp=null;
+let learnA={belt:0,gear:0},learnAnim=null;
+
+function stageComplete(i){
+  if(i===0)return true;
+  if(i===1){
+    // ALL 6 vocab drop zones (obs rows only) must have at least one tag
+    const zones=['oz-sb-obs','oz-eq-obs','oz-bs-obs','oz-sb-gss','oz-eq-gss','oz-bs-gss'];
+    return zones.every(id=>{const el=document.getElementById(id);return el&&el.querySelector('.dtag');});
+  }
+  if(i===2){
+    const beltCount=expRecs.filter(r=>r.mode==='皮带').length;
+    const gearCount=expRecs.filter(r=>r.mode==='齿轮').length;
+    const hasEnough=beltCount>=10&&gearCount>=10;
+    const beltRule=document.getElementById('rl-belt-sz')&&document.getElementById('rl-belt-sz').value!=='';
+    const gearRule=document.getElementById('rl-gear-sz')&&document.getElementById('rl-gear-sz').value!=='';
+    // conclusion dzones: at least cz1-cz5 each have a tag
+    const concOk=['cz1','cz2','cz3','cz4','cz5'].every(id=>{const el=document.getElementById(id);return el&&el.querySelector('.dtag');});
+    return hasEnough&&beltRule&&gearRule&&concOk;
+  }
+  if(i===3)return !!(selDrive&&selDriven&&selMtype);
+  return true;
+}
+function goStage(i){
+  // Check prerequisite stages are complete
+  for(let prereq=0;prereq<i;prereq++){
+    if(!stageComplete(prereq)){
+      showLockMsg(prereq,i);return;
+    }
+  }
+  // Stop learn animation when leaving stage 0
+  if(i!==0){cancelAnimationFrame(learnAnim);learnAnim=null;}
+  document.querySelectorAll('.stage').forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.querySelectorAll('.snav').forEach((b,j)=>{b.classList.remove('active','done','locked');if(j===i)b.classList.add('active');else if(doneStages.has(j)&&stageComplete(j))b.classList.add('done');});
+  currentStage=i;doneStages.add(i);
+  if(i===3&&!stage4Unlocked){showPwdGate();return;}
+  if(i===1)setTimeout(()=>{initObs();buildPal('obs');setupClick('obs-cv','obs');},50);
+  if(i===2)setTimeout(()=>{initExp();buildPal('exp');setupClick('exp-cv','exp');},50);
+  if(i===3)initTest();
+  if(i===4)renderGuide();
+}
+function showLockMsg(failedStage,targetStage){
+  const names=['学习与任务','观察实验','探究实验','仿真测试','搭建指南'];
+  const tips={
+    0:'请先完成第一阶段的学习内容。',
+    1:'请先完成本阶段的观察实验和记录，再进入下一阶段。',
+    2:'请先完成本阶段的探究实验和记录，再进入下一阶段。（需要：皮带传动和齿轮传动各至少10次记录，并填写规律和实验结论。）',
+    3:'请先在"仿真测试"中选定传动方式和轮子规格。',
+  };
+  const msg=document.createElement('div');
+  msg.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--wh);border-radius:12px;padding:1.5rem 2rem;box-shadow:0 8px 32px rgba(0,0,0,.2);z-index:999;text-align:center;max-width:340px;';
+  msg.innerHTML=`<div style="font-size:22px;margin-bottom:.5rem;">🔒</div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:.5rem;">尚未完成第${failedStage+1}阶段</div><div style="font-size:13px;color:var(--im);line-height:1.7;margin-bottom:1rem;">${tips[failedStage]}</div><button onclick="this.parentElement.remove();goStage(${failedStage});" style="padding:8px 20px;border-radius:8px;background:var(--rust);color:#fff;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;">去完成第${failedStage+1}阶段</button><button onclick="this.parentElement.remove();" style="margin-left:8px;padding:8px 16px;border-radius:8px;background:var(--sand);color:var(--im);border:1px solid var(--sd);cursor:pointer;font-family:inherit;font-size:13px;">取消</button>`;
+  document.body.appendChild(msg);
+}
+
+// ── canvas helpers ──
+function rrx(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.arcTo(x+w,y,x+w,y+r,r);c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);c.lineTo(x,y+r);c.arcTo(x,y,x+r,y,r);c.closePath();}
+function drawGear(c,cx,cy,r,teeth,a,fill,stroke){const th=Math.max(4,r*.14);c.beginPath();for(let i=0;i<teeth;i++){const ang=a+i*2*Math.PI/teeth,a1=ang-Math.PI/teeth*.38,a2=ang+Math.PI/teeth*.38;if(i===0)c.moveTo(cx+r*Math.cos(a1),cy+r*Math.sin(a1));else c.lineTo(cx+r*Math.cos(a1),cy+r*Math.sin(a1));c.lineTo(cx+(r+th)*Math.cos(ang),cy+(r+th)*Math.sin(ang));c.lineTo(cx+r*Math.cos(a2),cy+r*Math.sin(a2));}c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke();c.beginPath();c.arc(cx,cy,4,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.5)';c.fill();}
+function drawWheel(c,cx,cy,r,a,fill,stroke){c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=2;c.stroke();for(let i=0;i<5;i++){const ang=a+i*Math.PI*2/5;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r*.72*Math.cos(ang),cy+r*.72*Math.sin(ang));c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke();}c.beginPath();c.arc(cx,cy,4,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.45)';c.fill();}
+function drawMotor(c,cx,cy){c.fillStyle='#B5D4F4';c.strokeStyle='#185FA5';c.lineWidth=1.5;rrx(c,cx-20,cy-14,40,28,5);c.fill();c.stroke();c.fillStyle='#185FA5';c.font='bold 10px Noto Sans SC';c.textAlign='center';c.fillText('电机',cx,cy+5);}
+function arcArrow(c,cx,cy,ar,cw,col){c.save();const s=cw?-Math.PI*.88:-Math.PI*.12,e=cw?-Math.PI*.12:-Math.PI*.88;c.beginPath();c.arc(cx,cy,ar,s,e,!cw);c.strokeStyle=col;c.lineWidth=2.8;c.lineCap='round';c.stroke();const ha=cw?e:s,sg=cw?1:-1,hx=cx+ar*Math.cos(ha),hy=cy+ar*Math.sin(ha),tx=-Math.sin(ha)*sg,ty=Math.cos(ha)*sg;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx-tx*7-ty*4,hy-ty*7+tx*4);c.lineTo(hx-tx*7+ty*4,hy-ty*7-tx*4);c.closePath();c.fillStyle=col;c.fill();c.restore();}
+function dirLabel(c,x,y,txt,col){c.save();c.font='bold 11px Noto Sans SC';c.textAlign='center';const tw=c.measureText(txt).width,pw=tw+18,ph=20,pr=10;c.fillStyle=col;c.globalAlpha=.12;rrx(c,x-pw/2,y-ph/2,pw,ph,pr);c.fill();c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=1.4;rrx(c,x-pw/2,y-ph/2,pw,ph,pr);c.stroke();c.fillStyle=col;c.fillText(txt,x,y+4.5);c.restore();}
+function drawGauge(c,cx,cy,force,active){const gH=82,gW=25;c.fillStyle='#f0ece0';c.strokeStyle='#8A7E6A';c.lineWidth=1.5;rrx(c,cx-gW/2,cy-gH/2,gW,gH,5);c.fill();c.stroke();for(let i=0;i<=4;i++){const y=cy-gH/2+8+i*(gH-16)/4;c.beginPath();c.moveTo(cx-5,y);c.lineTo(cx,y);c.strokeStyle='#8A7E6A';c.lineWidth=1;c.stroke();c.fillStyle='#8A7E6A';c.font='7.5px sans-serif';c.textAlign='right';c.fillText((4-i)+'N',cx-6,y+3);}
+const st=cy-gH/2+9,sb=cy-4;c.strokeStyle='#BA7517';c.lineWidth=1.5;c.beginPath();for(let i=0;i<=24;i++){const t=i/24,fy=st+(sb-st)*t,fx=cx+(i%4<2?5:-5);if(i===0)c.moveTo(fx,fy);else c.lineTo(fx,fy);}c.stroke();
+const defl=active?Math.min((force/4)*(gH-16)*.5,(gH-16)*.86):0,pY=cy-gH/2+8+defl;
+c.beginPath();c.moveTo(cx+3,pY);c.lineTo(cx+gW/2-1,pY);c.strokeStyle='#C0541A';c.lineWidth=2;c.stroke();c.beginPath();c.arc(cx+4,pY,3,0,Math.PI*2);c.fillStyle='#C0541A';c.fill();
+c.fillStyle='#5A4E3A';c.font='bold 8.5px Noto Sans SC';c.textAlign='center';c.fillText('拉力计',cx,cy+gH/2+10);
+if(active){c.fillStyle='#C0541A';c.font='bold 10px Noto Sans SC';c.fillText(force.toFixed(2)+'N',cx,cy+gH/2+21);}
+}
+
+// ── learn anims ──
+function switchLearnMech(m){
+  resizeLearnCanvases();
+  ['belt','gear'].forEach(k=>{
+    const tb=document.getElementById('lt-'+k);
+    if(tb) tb.classList.toggle('active',k===m);
+    const pn=document.getElementById('lp-'+k);
+    if(pn) pn.classList.toggle('active',k===m);
+  });
+  cancelAnimationFrame(learnAnim);learnAnim=null;
+  startLearn(m);
+}
+
+function resizeLearnCanvases(){
+  ['lc-belt','lc-gear'].forEach(id=>{
+    const cv=document.getElementById(id);
+    if(!cv)return;
+    const wrap=cv.parentElement;
+    const W=wrap.clientWidth||300;
+    const H=wrap.clientHeight||178;
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  });
+}
+function startLearn(m){resizeLearnCanvases();const fn={belt:lBelt,gear:lGear};function loop(){fn[m]();learnAnim=requestAnimationFrame(loop);}learnAnim=requestAnimationFrame(loop);}
+
+function lBelt(){
+  const cv=document.getElementById('lc-belt');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.width||300,H=cv.height||178;
+  ctx.clearRect(0,0,W,H);
+  learnA.belt+=.014;
+  const a=learnA.belt;
+  // dynamic layout based on W
+  const mX=Math.round(W*0.13), cy=Math.round(H*0.52);
+  const r1=Math.round(W*0.10), r2=Math.round(W*0.06);
+  const cx1=Math.round(W*0.30), cx2=Math.round(W*0.72);
+  // motor
+  drawMotor(ctx,mX,cy);
+  // shaft motor→wheel1
+  ctx.strokeStyle='#8A7E6A';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(mX+20,cy);ctx.lineTo(cx1-r1,cy);ctx.stroke();
+  // belt straps (draw before wheels)
+  ctx.beginPath();
+  ctx.moveTo(cx1,cy-r1);ctx.lineTo(cx2,cy-r2);
+  ctx.moveTo(cx1,cy+r1);ctx.lineTo(cx2,cy+r2);
+  ctx.strokeStyle='#8A7E6A';ctx.lineWidth=6;ctx.stroke();
+  ctx.strokeStyle='#C8BCA8';ctx.lineWidth=2;ctx.stroke();
+  // moving dots on top strap
+  for(let i=0;i<5;i++){
+    const t=((a*6+i*.2)%1);
+    const bx=cx1+(cx2-cx1)*t, by=(cy-r1)+((cy-r2)-(cy-r1))*t-4;
+    ctx.beginPath();ctx.arc(bx,by,3,0,Math.PI*2);
+    ctx.fillStyle=`rgba(186,117,23,${.72-i*.1})`;ctx.fill();
+  }
+  // wheels on top of belt
+  drawWheel(ctx,cx1,cy,r1,a,'#EF9F27','#BA7517');
+  drawWheel(ctx,cx2,cy,r2,a*(r1/r2),'#5DCAA5','#0F6E56');
+  // shaft right
+  ctx.strokeStyle='#8A7E6A';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(cx2+r2,cy);ctx.lineTo(W-12,cy);ctx.stroke();
+  // labels
+  ctx.fillStyle='#5A4E3A';ctx.font='10.5px Noto Sans SC';ctx.textAlign='center';
+  ctx.fillText('主动轮',cx1,cy+r1+15);
+  ctx.fillText('从动轮',cx2,cy+r2+15);
+  // direction arrows outside wheels
+  arcArrow(ctx,cx1,cy,r1+13,true,'#BA7517');
+  arcArrow(ctx,cx2,cy,r2+13,true,'#0F6E56');
+  // direction banner
+  dirLabel(ctx,W*0.5,14,'两轮同向旋转','#0F6E56');
+}
+function lGear(){
+  const cv=document.getElementById('lc-gear');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.width||300,H=cv.height||178;
+  ctx.clearRect(0,0,W,H);
+  learnA.gear+=.022;
+  const a=learnA.gear;
+  const mX=Math.round(W*0.13), cy=Math.round(H*0.52);
+  const r1=Math.round(W*0.115), r2=Math.round(W*0.068);
+  const t1=16, t2=10;
+  const cx1=Math.round(W*0.32), cx2=cx1+r1+r2;
+  // motor
+  drawMotor(ctx,mX,cy);
+  // shaft motor→gear1
+  ctx.strokeStyle='#8A7E6A';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(mX+20,cy);ctx.lineTo(cx1-r1,cy);ctx.stroke();
+  // gears
+  drawGear(ctx,cx1,cy,r1,t1,a,'#EF9F27','#BA7517');
+  drawGear(ctx,cx2,cy,r2,t2,-a*(t1/t2),'#5DCAA5','#0F6E56');
+  // shaft gear2→right
+  ctx.strokeStyle='#8A7E6A';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(cx2+r2+4,cy);ctx.lineTo(W-12,cy);ctx.stroke();
+  // labels
+  ctx.fillStyle='#5A4E3A';ctx.font='10.5px Noto Sans SC';ctx.textAlign='center';
+  ctx.fillText('主动轮',cx1,cy+r1+17);
+  if(cx2+r2<W-25)ctx.fillText('从动轮',cx2,cy+r2+17);
+  // direction arc arrows
+  arcArrow(ctx,cx1,cy,r1+13,true,'#BA7517');
+  arcArrow(ctx,cx2,cy,r2+13,false,'#0F6E56');
+  // direction banner
+  dirLabel(ctx,cx2+4,14,'两轮反向旋转','#C0541A');
+}
+
+// ── palette & drag ──
+function buildPal(st){
+  const mode=st==='obs'?obsMode:expMode,el=document.getElementById(st+'-pal');
+  if(!el)return;el.innerHTML='';
+  WHEELS[mode].forEach(w=>{
+    const chip=document.createElement('div');chip.className='wchip';chip.id=st+'-c-'+w.id;chip.draggable=true;chip.dataset.wid=w.id;
+    const dot=`<div class="wdot" style="border-color:${w.scol};background:${w.col}30;color:${w.scol};">${mode==='gear'?w.teeth+'T':''}</div>`;
+    chip.innerHTML=dot+`<span>${w.label}</span>`;
+    chip.addEventListener('dragstart',e=>{window['_dw'+st]=w.id;e.dataTransfer.effectAllowed='copy';});
+    chip.addEventListener('touchstart',e=>startTouch(e,w.id,st),{passive:false});
+    el.appendChild(chip);
+  });
+  updatePal(st);
+}
+function updatePal(st){
+  const mode=st==='obs'?obsMode:expMode,slot=st==='obs'?obsSlot:expSlot,full=slot.filter(s=>s).length>=2;
+  WHEELS[mode].forEach(w=>{const c=document.getElementById(st+'-c-'+w.id);if(!c)return;c.classList.toggle('used',full||slot.some(s=>s&&s.id===w.id));});
+}
+let _tGhost=null,_tWid=null,_tSt=null;
+function startTouch(e,wid,st){const slot=st==='obs'?obsSlot:expSlot;if(slot.filter(s=>s).length>=2)return;_tWid=wid;_tSt=st;e.preventDefault();const t=e.touches[0],w=WHEELS[st==='obs'?obsMode:expMode].find(x=>x.id===wid);_tGhost=document.createElement('div');_tGhost.style.cssText=`position:fixed;z-index:9999;pointer-events:none;padding:4px 12px;border-radius:18px;background:var(--ap);border:1.5px solid var(--al);font-size:12px;font-family:Noto Sans SC;color:var(--amber);`;_tGhost.textContent=w?w.label:wid;_tGhost.style.left=(t.clientX-28)+'px';_tGhost.style.top=(t.clientY-18)+'px';document.body.appendChild(_tGhost);window.addEventListener('touchmove',_tMove,{passive:false});window.addEventListener('touchend',_tEnd);}
+function _tMove(e){e.preventDefault();const t=e.touches[0];if(_tGhost){_tGhost.style.left=(t.clientX-28)+'px';_tGhost.style.top=(t.clientY-18)+'px';}}
+function _tEnd(e){window.removeEventListener('touchmove',_tMove);window.removeEventListener('touchend',_tEnd);if(_tGhost){_tGhost.remove();_tGhost=null;}if(!_tWid)return;const t=e.changedTouches[0],cvId=_tSt+'-cv',cv=document.getElementById(cvId),rect=cv.getBoundingClientRect(),CW=_tSt==='obs'?obsCW:expCW;if(t.clientX>=rect.left&&t.clientX<=rect.right&&t.clientY>=rect.top&&t.clientY<=rect.bottom){dropW(_tWid,(t.clientX-rect.left)/(rect.width/CW),_tSt);}_tWid=null;_tSt=null;}
+
+function getSlotPos(st,W,H){
+  const mode=st==='obs'?obsMode:expMode,slot=st==='obs'?obsSlot:expSlot,cy=H/2-10;
+  if(mode==='belt'){
+    return [{x:W*.33,y:cy},{x:W*.67,y:cy}];
+  } else {
+    // gear meshing: center dist = r0+r1 (pitch circles tangent)
+    // addendum circle (r+th) of each gear extends into the other → visual meshing
+    const cx0=W*0.37;
+    if(slot[0]&&slot[1]){
+      const cx1=cx0+slot[0].r+slot[1].r;
+      return [{x:cx0,y:cy},{x:Math.min(cx1,W-88),y:cy}];
+    }
+    return [{x:cx0,y:cy},{x:Math.min(W*0.65,W-88),y:cy}];
+  }
+}
+function dropW(wid,x,st){
+  const mode=st==='obs'?obsMode:expMode,slot=st==='obs'?obsSlot:expSlot,angles=st==='obs'?obsAngles:expAngles;
+  const def=WHEELS[mode].find(w=>w.id===wid);if(!def||slot.some(s=>s&&s.id===wid))return;
+  const CW=st==='obs'?obsCW:expCW,s=x<CW*.5?0:1;
+  slot[s]=def;angles[s]=0;updatePal(st);
+  if(st==='obs'){updObsData();startObsAnim();}else{updExpData();startExpAnim();}
+}
+function setupClick(cvId,st){
+  const cv=document.getElementById(cvId);if(!cv)return;
+  cv.addEventListener('click',e=>{
+    const rect=cv.getBoundingClientRect(),CW=st==='obs'?obsCW:expCW,x=(e.clientX-rect.left)/(rect.width/CW),y=(e.clientY-rect.top)/(rect.height/260);
+    const slot=st==='obs'?obsSlot:expSlot,angles=st==='obs'?obsAngles:expAngles,pos=getSlotPos(st,CW,260);
+    [0,1].forEach(i=>{if(!slot[i])return;const dx=x-pos[i].x,dy=y-pos[i].y;if(dx*dx+dy*dy<(slot[i].r+10)**2){slot[i]=null;angles[i]=0;updatePal(st);if(st==='obs'){updObsData();startObsAnim();}else{updExpData();startExpAnim();}}});
+  });
+}
+
+// ── draw device (shared logic) ──
+function drawDevice(ctx,mode,st,slot,angles,W,H,showGauge){
+  const mX=42,cy=H/2-10;
+  drawMotor(ctx,mX,cy);ctx.strokeStyle='#8A7E6A';ctx.lineWidth=2;
+  const pos=getSlotPos(st,W,H);
+  ctx.beginPath();ctx.moveTo(mX+20,cy);ctx.lineTo(pos[0].x-(slot[0]?slot[0].r:20),cy);ctx.stroke();
+  if(mode==='belt'&&slot[0]&&slot[1]){
+    ctx.beginPath();ctx.moveTo(pos[0].x,cy-slot[0].r);ctx.lineTo(pos[1].x,cy-slot[1].r);ctx.moveTo(pos[0].x,cy+slot[0].r);ctx.lineTo(pos[1].x,cy+slot[1].r);ctx.strokeStyle='#8A7E6A';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle='#C8BCA8';ctx.lineWidth=2;ctx.stroke();
+    const a=angles[0];for(let i=0;i<5;i++){const t=((a*5+i*.2)%1),bx=pos[0].x+(pos[1].x-pos[0].x)*t,by=(cy-slot[0].r)+((cy-slot[1].r)-(cy-slot[0].r))*t-4;ctx.beginPath();ctx.arc(bx,by,3,0,Math.PI*2);ctx.fillStyle=`rgba(186,117,23,${.7-i*.1})`;ctx.fill();}
+  }
+  for(let i=0;i<2;i++){
+    const sx=pos[i].x,sy=cy;
+    if(!slot[i]){ctx.beginPath();ctx.arc(sx,sy,22,0,Math.PI*2);ctx.strokeStyle='#c8bca8';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#b4b2a9';ctx.font='10px Noto Sans SC';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i===0?'主动轮':'从动轮',sx,sy);ctx.textBaseline='alphabetic';}
+    else{const w=slot[i];if(mode==='gear')drawGear(ctx,sx,sy,w.r,w.teeth,angles[i],w.col,w.scol);else drawWheel(ctx,sx,sy,w.r,angles[i],w.col,w.scol);ctx.fillStyle=w.scol;ctx.font='bold 10.5px Noto Sans SC';ctx.textAlign='center';ctx.fillText(w.label,sx,sy+w.r+14);ctx.fillStyle='#5A4E3A';ctx.font='9.5px Noto Sans SC';ctx.fillText(i===0?'主动轮':'从动轮',sx,sy+w.r+25);}
+  }
+  // shaft right & endpoint
+  const s1=slot[1],endX=showGauge?W-58:W-26;
+  if(s1){ctx.strokeStyle='#8A7E6A';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pos[1].x+s1.r,cy);ctx.lineTo(endX,cy);ctx.stroke();}
+  if(!showGauge&&s1){ctx.beginPath();ctx.arc(W-17,cy,11,0,Math.PI*2);ctx.fillStyle='#2A2118';ctx.fill();ctx.beginPath();ctx.arc(W-17,cy,5,0,Math.PI*2);ctx.fillStyle='#8A7E6A';ctx.fill();ctx.fillStyle='#5A4E3A';ctx.font='9px Noto Sans SC';ctx.textAlign='center';ctx.fillText('车轮',W-17,cy+20);}
+  if(showGauge){if(s1){ctx.strokeStyle='#8A7E6A';ctx.lineWidth=1.5;ctx.setLineDash([2,2]);ctx.beginPath();ctx.moveTo(endX,cy);ctx.lineTo(W-55,cy);ctx.stroke();ctx.setLineDash([]);}drawGauge(ctx,W-38,cy,slot[0]&&slot[1]?calcF(slot,mode):0,!!(slot[0]&&slot[1]));}
+  if(slot[0]&&slot[1]){const ratio=mode==='gear'?slot[0].teeth/slot[1].teeth:slot[0].size/slot[1].size,midX=(pos[0].x+pos[1].x)/2,maxR=Math.max(slot[0].r,slot[1].r);ctx.fillStyle='rgba(90,78,58,.45)';ctx.font='bold 10.5px Noto Sans SC';ctx.textAlign='center';ctx.fillText(ratio>1.05?'⬆ 加速':ratio<.95?'⬇ 减速':'= 等速',midX,cy-maxR-15);}
+  ctx.fillStyle='#8A7E6A';ctx.font='10px Noto Sans SC';ctx.textAlign='center';ctx.fillText('← 拖入轮子（左=主动轮，右=从动轮）；点击轮子可移除',W/2,H-7);
+}
+function calcF(slot,mode){const ratio=mode==='gear'?slot[0].teeth/slot[1].teeth:slot[0].size/slot[1].size;return parseFloat((BASE_F/ratio).toFixed(2));}
+
+// ── observe ──
+const obsCv=document.getElementById('obs-cv'),octx=obsCv.getContext('2d');
+obsCv.addEventListener('dragover',e=>e.preventDefault());
+obsCv.addEventListener('drop',e=>{e.preventDefault();const wid=window._dwobs;if(!wid)return;const rect=obsCv.getBoundingClientRect();dropW(wid,(e.clientX-rect.left)/(rect.width/obsCW),'obs');window._dwobs=null;});
+function initObs(){obsCW=obsCv.offsetWidth;obsCv.width=obsCW;obsCv.height=260;drawObs();}
+function drawObs(){const W=obsCW,H=260;octx.clearRect(0,0,W,H);octx.fillStyle='#e8e0d0';rrx(octx,10,14,W-20,H-20,10);octx.fill();octx.strokeStyle='#c8bca8';octx.lineWidth=2;octx.stroke();octx.fillStyle='#8A7E6A';octx.font='bold 10.5px Noto Sans SC';octx.textAlign='center';octx.fillText(obsMode==='belt'?'皮带传动模拟装置':'齿轮传动模拟装置',W/2,11);drawDevice(octx,obsMode,'obs',obsSlot,obsAngles,W,H,false);}
+function startObsAnim(){if(obsAnimId)cancelAnimationFrame(obsAnimId);obsAnimId=null;if(!obsSlot[0]||!obsSlot[1]){drawObs();return;}const ratio=obsMode==='gear'?obsSlot[0].teeth/obsSlot[1].teeth:obsSlot[0].size/obsSlot[1].size,gd=obsMode==='gear'?-1:1;const spd=obsMode==='belt'?0.015:0.035;function step(){obsAngles[0]+=spd;obsAngles[1]+=spd*ratio*gd;drawObs();obsAnimId=requestAnimationFrame(step);}obsAnimId=requestAnimationFrame(step);}
+function updObsData(){const ratio=obsMode==='gear'?obsSlot[0]&&obsSlot[1]?obsSlot[0].teeth/obsSlot[1].teeth:null:obsSlot[0]&&obsSlot[1]?obsSlot[0].size/obsSlot[1].size:null;if(!ratio){['od-drive','od-driven','od-speed'].forEach(id=>document.getElementById(id).textContent='—');return;}document.getElementById('od-drive').textContent=MOTOR_RPM;document.getElementById('od-driven').textContent=Math.round(MOTOR_RPM*ratio);document.getElementById('od-speed').textContent=(MOTOR_RPM*ratio*WHEEL_C/60).toFixed(1);}
+function switchObs(m){obsMode=m;document.getElementById('obt-belt').classList.toggle('active',m==='belt');document.getElementById('obt-gear').classList.toggle('active',m==='gear');clearObs();buildPal('obs');}
+function clearObs(){if(obsAnimId)cancelAnimationFrame(obsAnimId);obsAnimId=null;obsSlot=[null,null];obsAngles=[0,0];updatePal('obs');updObsData();drawObs();}
+
+// ── experiment ──
+const expCv=document.getElementById('exp-cv'),ectx=expCv.getContext('2d');
+expCv.addEventListener('dragover',e=>e.preventDefault());
+expCv.addEventListener('drop',e=>{e.preventDefault();const wid=window._dwexp;if(!wid)return;const rect=expCv.getBoundingClientRect();dropW(wid,(e.clientX-rect.left)/(rect.width/expCW),'exp');window._dwexp=null;});
+function initExp(){expCW=expCv.offsetWidth;expCv.width=expCW;expCv.height=260;drawExp();}
+function drawExp(){const W=expCW,H=260;ectx.clearRect(0,0,W,H);ectx.fillStyle='#e8e0d0';rrx(ectx,10,14,W-20,H-20,10);ectx.fill();ectx.strokeStyle='#c8bca8';ectx.lineWidth=2;ectx.stroke();ectx.fillStyle='#8A7E6A';ectx.font='bold 10.5px Noto Sans SC';ectx.textAlign='center';ectx.fillText(expMode==='belt'?'皮带传动拉力测试装置':'齿轮传动拉力测试装置',W/2,11);drawDevice(ectx,expMode,'exp',expSlot,expAngles,W,H,true);}
+function startExpAnim(){if(expAnimId)cancelAnimationFrame(expAnimId);expAnimId=null;if(!expSlot[0]||!expSlot[1]){drawExp();return;}const ratio=expMode==='gear'?expSlot[0].teeth/expSlot[1].teeth:expSlot[0].size/expSlot[1].size,gd=expMode==='gear'?-1:1;const spd=expMode==='belt'?0.015:0.035;function step(){expAngles[0]+=spd;expAngles[1]+=spd*ratio*gd;drawExp();expAnimId=requestAnimationFrame(step);}expAnimId=requestAnimationFrame(step);}
+function updExpData(){const ratio=expSlot[0]&&expSlot[1]?(expMode==='gear'?expSlot[0].teeth/expSlot[1].teeth:expSlot[0].size/expSlot[1].size):null;const btn=document.getElementById('btn-record');if(!ratio){document.getElementById('ed-driven').textContent='—';document.getElementById('ed-force').textContent='—';btn.disabled=true;return;}document.getElementById('ed-driven').textContent=Math.round(MOTOR_RPM*ratio);document.getElementById('ed-force').textContent=calcF(expSlot,expMode)+'N';btn.disabled=false;}
+function switchExp(m){expMode=m;document.getElementById('ebt-belt').classList.toggle('active',m==='belt');document.getElementById('ebt-gear').classList.toggle('active',m==='gear');clearExp();buildPal('exp');}
+function clearExp(){if(expAnimId)cancelAnimationFrame(expAnimId);expAnimId=null;expSlot=[null,null];expAngles=[0,0];updatePal('exp');updExpData();drawExp();}
+function recordExp(){
+  if(!expSlot[0]||!expSlot[1])return;
+  const s0=expSlot[0],s1=expSlot[1];
+  const modeLabel=expMode==='belt'?'皮带':'齿轮';
+  // 防止重复：同传动方式+同主动轮+同从动轮 视为重复，不计入
+  const isDup=expRecs.some(r=>r.mode===modeLabel&&r.drive===s0.label&&r.driven===s1.label);
+  if(isDup){
+    const btn=document.getElementById('btn-record');
+    const orig=btn.textContent;
+    btn.textContent='⚠️ 此组合已记录，请换一组';
+    btn.style.background='var(--amber)';
+    setTimeout(()=>{btn.textContent=orig;btn.style.background='var(--purple)';},2000);
+    return;
+  }
+  expRecN++;
+  const ratio=expMode==='gear'?s0.teeth/s1.teeth:s0.size/s1.size;
+  expRecs.push({n:expRecN,mode:modeLabel,drive:s0.label,driven:s1.label,
+    drivenRpm:Math.round(MOTOR_RPM*ratio),force:calcF(expSlot,expMode),
+    driveV:expMode==='gear'?s0.teeth:s0.size,drivenV:expMode==='gear'?s1.teeth:s1.size});
+  renderRec(false);
+  const beltCount=expRecs.filter(r=>r.mode==='皮带').length;
+  const gearCount=expRecs.filter(r=>r.mode==='齿轮').length;
+  document.getElementById('rec-count').textContent=`皮带${beltCount}/10，齿轮${gearCount}/10`;
+  if(beltCount>=10&&gearCount>=10){document.getElementById('rule-box').style.display='block';}
+}
+function renderRec(sorted){const tbody=document.getElementById('rec-tbody');if(!expRecs.length){tbody.innerHTML='<tr><td colspan="6" style="color:var(--il);font-style:italic;padding:.9rem;">暂无数据</td></tr>';return;}let data=sorted?[...expRecs].sort((a,b)=>a.driveV-b.driveV||a.drivenV-b.drivenV):expRecs;tbody.innerHTML=data.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mode}</td><td>${r.drive}</td><td>${r.driven}</td><td>${r.drivenRpm}</td><td class="hi">${r.force}</td></tr>`).join('');}
+function sortRec(){renderRec(true);}
+function clearRec(){expRecs=[];expRecN=0;document.getElementById('rec-count').textContent=0;document.getElementById('rule-box').style.display='none';renderRec(false);}
+
+// ── vocab drag ──
+function initVocabDrag(){document.querySelectorAll('.vtag').forEach(tag=>{tag.addEventListener('dragstart',e=>{dragW=tag.dataset.word;dragMx=tag.dataset.mx;dragTp=tag.dataset.tp;e.dataTransfer.effectAllowed='copy';});tag.addEventListener('touchstart',e=>vtTouch(e,tag),{passive:false});});}
+let _vtG=null;
+function vtTouch(e,tag){dragW=tag.dataset.word;dragMx=tag.dataset.mx;dragTp=tag.dataset.tp;e.preventDefault();const t=e.touches[0];_vtG=document.createElement('div');_vtG.style.cssText=`position:fixed;z-index:9999;pointer-events:none;padding:4px 11px;border-radius:18px;background:var(--ap);border:1.5px solid var(--al);font-size:12px;color:var(--amber);font-family:Noto Sans SC;`;_vtG.textContent=dragW;_vtG.style.left=(t.clientX-38)+'px';_vtG.style.top=(t.clientY-16)+'px';document.body.appendChild(_vtG);window.addEventListener('touchmove',_vtM,{passive:false});window.addEventListener('touchend',_vtE);}
+function _vtM(e){e.preventDefault();const t=e.touches[0];if(_vtG){_vtG.style.left=(t.clientX-38)+'px';_vtG.style.top=(t.clientY-16)+'px';}}
+function _vtE(e){window.removeEventListener('touchmove',_vtM);window.removeEventListener('touchend',_vtE);if(_vtG){_vtG.remove();_vtG=null;}if(!dragW)return;const t=e.changedTouches[0];document.querySelectorAll('.dzone').forEach(z=>{const r=z.getBoundingClientRect();if(t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom)dzDrop(null,z.id,dragTp||'conc');});dragW=null;}
+function dzOver(e){e.preventDefault();e.currentTarget.classList.add('over');}
+function dzLeave(e){e.currentTarget.classList.remove('over');}
+function dzDrop(e,zid,ztype){if(e){e.preventDefault();e.currentTarget.classList.remove('over');}if(!dragW)return;if(ztype==='obs'&&dragTp&&dragTp!=='obs')return;if(ztype==='guess'&&dragTp&&dragTp!=='guess')return;addTag(zid,dragW,dragMx,ztype);dragW=null;}
+function addTag(zid,word,mx,type){const zone=document.getElementById(zid);if(!zone)return;zone.querySelectorAll('.dtag').forEach(t=>{if(t.dataset.mx===mx)t.remove();});if([...zone.querySelectorAll('.dtag')].some(t=>t.dataset.word===word))return;const cls=type==='obs'?'dtag-obs':type==='guess'?'dtag-guess':'dtag-conc';const tag=document.createElement('div');tag.className='dtag '+cls;tag.dataset.word=word;tag.dataset.mx=mx;tag.innerHTML=`${word}<span class="rm" onclick="this.parentElement.remove()">×</span>`;zone.appendChild(tag);}
+
+// ── test ──
+function selectMtype(m){selMtype=m;selDrive=null;selDriven=null;['belt','gear'].forEach(k=>document.getElementById('mt-'+k).classList.toggle('active',k===m));document.getElementById('gsel-area').style.display='';buildGsel(m);updGselHint();}
+function buildGsel(m){['drive','driven'].forEach(type=>{const el=document.getElementById('gs-'+type);el.innerHTML='';WHEELS[m].forEach(w=>{const btn=document.createElement('button');btn.className='gsel-btn';btn.textContent=w.label;btn.onclick=()=>selGear(type,w);el.appendChild(btn);});});}
+function selGear(type,w){if(type==='drive')selDrive=w;else selDriven=w;document.querySelectorAll('#gs-'+type+' .gsel-btn').forEach(b=>b.classList.toggle('active',b.textContent===w.label));updGselHint();}
+function updGselHint(){
+  const el=document.getElementById('gsel-hint');
+  if(!selMtype){el.textContent='请先选择传动方式';return;}
+  if(!selDrive||!selDriven){el.textContent='请选择主动轮和从动轮';return;}
+  const ratio=selMtype==='gear'?selDrive.teeth/selDriven.teeth:selDrive.size/selDriven.size;
+  const outRpm=Math.round(MOTOR_RPM*ratio);
+  const spd=(MOTOR_RPM*ratio*WHEEL_C/60).toFixed(1);
+  const force=(BASE_F/ratio).toFixed(2);
+  const names={belt:'皮带传动',gear:'齿轮传动'};
+  // 说明速度和力量的含义
+  const speedNote=parseFloat(spd)>12?'（较快）':parseFloat(spd)<5?'（较慢）':'（适中）';
+  const forceNote=parseFloat(force)>=1.5?'（可越障 ✓）':'（不能越障 ✗）';
+  el.innerHTML=`已选：<strong>${names[selMtype]}</strong>　主动轮 ${selDrive.label} → 从动轮 ${selDriven.label}<br>从动轮转速 <strong>${outRpm} rpm</strong>　车速 <strong>${spd} cm/s</strong>${speedNote}　拉力 <strong>${force} N</strong>${forceNote}`;
+  document.getElementById('tsummary').innerHTML=`<strong>${names[selMtype]}</strong>　主动轮 ${selDrive.label} → 从动轮 ${selDriven.label}　从动轮转速 ${outRpm} rpm　车速 ${spd} cm/s　拉力 ${force} N`;
+}
+function switchTest(m){testMode=m;document.getElementById('tt-f').classList.toggle('active',m==='flat');document.getElementById('tt-b').classList.toggle('active',m==='bump');resetTest();}
+function initTest(){const tc=document.getElementById('test-canvas');tc.width=tc.offsetWidth;tc.height=220;updGselHint();resetTest();drawTest(0,false);}
+function resetTest(){if(testAnim)cancelAnimationFrame(testAnim);testAnim=null;testPhase='idle';testProg=0;crashPh=0;document.getElementById('tresult').style.display='none';const tc=document.getElementById('test-canvas');if(tc.width>0)drawTest(0,false);}
+function runTest(){
+  if(!selDrive||!selDriven){alert('请先选定传动方案！');return;}
+  resetTest();testPhase='running';
+  const ratio=selMtype==='gear'?selDrive.teeth/selDriven.teeth:selDrive.size/selDriven.size;
+  const spd=parseFloat((MOTOR_RPM*ratio*WHEEL_C/60).toFixed(1));
+  const force=parseFloat((BASE_F/ratio).toFixed(2));
+  const tc=document.getElementById('test-canvas'),W=tc.width;
+  const pxF=Math.max(0.5,Math.min(3.5,spd*0.12));
+  const maxX=W-90;
+  const bumps=[.22,.42,.62,.80];
+  const canBump=force>=1.5;
+  function step(){
+    if(testPhase==='crash'){
+      crashPh++;drawTest(testProg,true);
+      if(crashPh>80){showTRes(false,spd,force);return;}
+      testAnim=requestAnimationFrame(step);return;
+    }
+    testProg+=pxF;drawTest(testProg,false);
+    if(testMode==='bump'&&!canBump){
+      const cx=(60+testProg)/W;
+      for(const bp of bumps){
+        if(Math.abs(cx-bp)<.028){testPhase='crash';testAnim=requestAnimationFrame(step);return;}
+      }
+    }
+    if(testProg>=maxX){testPhase='done';showTRes(true,spd,force);return;}
+    testAnim=requestAnimationFrame(step);
+  }
+  testAnim=requestAnimationFrame(step);
+}
+function showTRes(ok,spd,force){
+  const el=document.getElementById('tresult');
+  el.style.display='block';
+  const names={belt:'皮带传动',gear:'齿轮传动'};
+  const ratio=selMtype==='gear'?selDrive.teeth/selDriven.teeth:selDrive.size/selDriven.size;
+  const outRpm=Math.round(MOTOR_RPM*ratio);
+  if(ok){
+    el.style.background='var(--tp)';el.style.borderLeft='3px solid var(--teal)';
+    const speedNote=spd>12?'速度较快，适合平坦地表巡逻。':spd>5?'速度适中，行驶稳定。':'速度较慢，但驱动力很强。';
+    const modeNote=testMode==='bump'?`拉力 ${force} N，成功越过低矮障碍！`:speedNote;
+    el.innerHTML='✅ <strong>测试通过！</strong><br>'
+      +names[selMtype]+'，主动轮 '+selDrive.label+' → 从动轮 '+selDriven.label+'<br>'
+      +'从动轮转速 '+outRpm+' rpm，车速 '+spd+' cm/s，拉力 '+force+' N。<br>'+modeNote;
+  }else{
+    el.style.background='var(--rp)';el.style.borderLeft='3px solid var(--rust)';
+    el.innerHTML='💥 <strong>未通过测试——火星车撞上障碍翻车了！</strong><br>'
+      +names[selMtype]+'，主动轮 '+selDrive.label+' → 从动轮 '+selDriven.label+'<br>'
+      +'拉力仅 '+force+' N（需要 ≥1.5 N 才能越过障碍）。<br>'
+      +'💡 <strong>提示：</strong>换用更大的从动轮，拉力会增大，车速会变慢——这正是探究实验中发现的规律！';
+  }
+}
+function drawTest(prog,isCrash){
+  const tc=document.getElementById('test-canvas'),ctx=tc.getContext('2d'),W=tc.width||600,H=tc.height||220;ctx.clearRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,'#180e06');sky.addColorStop(1,'#3d1808');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  [[40,17],[110,28],[195,12],[310,23],[430,15],[510,35],[75,46],[360,38]].forEach(([sx,sy])=>{ctx.beginPath();ctx.arc(sx,sy,1,0,Math.PI*2);ctx.fillStyle='rgba(255,240,200,.5)';ctx.fill();});
+  const gY=H*.68,bumps=[.22,.42,.62,.80];
+  if(testMode==='flat'){const gg=ctx.createLinearGradient(0,gY,0,H);gg.addColorStop(0,'#7a3010');gg.addColorStop(1,'#4a1a06');ctx.fillStyle=gg;ctx.fillRect(0,gY,W,H-gY);}
+  else{ctx.beginPath();ctx.moveTo(0,gY);for(let bx=0;bx<=W;bx+=3){const t=bx/W;let by=gY;bumps.forEach(bp=>{const d=Math.abs(t-bp);if(d<.05)by-=Math.max(0,(1-d/.05))*20;});if(bx===0)ctx.moveTo(bx,by);else ctx.lineTo(bx,by);}ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();const bg=ctx.createLinearGradient(0,gY,0,H);bg.addColorStop(0,'#8a3815');bg.addColorStop(1,'#4a1a06');ctx.fillStyle=bg;ctx.fill();ctx.strokeStyle='#a04820';ctx.lineWidth=1.5;ctx.stroke();bumps.forEach(bp=>{ctx.beginPath();ctx.ellipse(bp*W,gY-8,13,8,0,0,Math.PI*2);ctx.fillStyle='#9a4820';ctx.fill();});}
+  const bW=W*.65,bX=(W-bW)/2;ctx.fillStyle='rgba(0,0,0,.3)';rrx(ctx,bX,14,bW,7,3);ctx.fill();const pct=Math.min(prog/(W-90),1);if(pct>0){ctx.fillStyle=pct>.6?'#5DCAA5':pct>.3?'#EF9F27':'#F0997B';rrx(ctx,bX,14,bW*pct,7,3);ctx.fill();}ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='9px Noto Sans SC';ctx.textAlign='center';ctx.fillText(Math.round(pct*100)+'%',W/2,32);
+  const cx=60+Math.min(prog,W-90);let gAtX=gY;if(testMode==='bump'){const t=cx/W;bumps.forEach(bp=>{const d=Math.abs(t-bp);if(d<.05)gAtX-=Math.max(0,(1-d/.05))*20;});}
+  ctx.save();
+  if(isCrash){
+    // explosion particles
+    const ep=Math.min(crashPh,40);
+    for(let i=0;i<12;i++){
+      const ang=i/12*Math.PI*2,dist=ep*2.2,px=cx+Math.cos(ang)*dist,py=gAtX-20+Math.sin(ang)*dist-ep*.5;
+      const sz=Math.max(1,5-ep*.08),alpha=Math.max(0,1-crashPh/80);
+      ctx.beginPath();ctx.arc(px,py,sz,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${i%3===0?'255,60,10':i%3===1?'255,180,0':'200,200,200'},${alpha})`;ctx.fill();
+    }
+    // fire bursts
+    for(let i=0;i<6;i++){
+      const ang=(i/6*Math.PI*2)+crashPh*.1,dist=ep*1.5+Math.sin(crashPh*.3+i)*8;
+      const px=cx+Math.cos(ang)*dist,py=gAtX-18+Math.sin(ang)*dist-ep*.3;
+      const alpha=Math.max(0,.8-crashPh/60);
+      ctx.beginPath();ctx.arc(px,py,Math.max(1,8-ep*.1),0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,120,0,${alpha})`;ctx.fill();
+    }
+    // smoke
+    if(crashPh>15){
+      for(let i=0;i<4;i++){
+        const alpha=Math.max(0,.5-(crashPh-15)/80),sz=(crashPh-15)*.4+i*3;
+        ctx.beginPath();ctx.arc(cx+(i-2)*10,gAtX-30-sz*.5,sz,0,Math.PI*2);
+        ctx.fillStyle=`rgba(100,100,100,${alpha})`;ctx.fill();
+      }
+    }
+    ctx.translate(cx,Math.min(gAtX-15+crashPh*.6,gY+5));ctx.rotate(Math.PI*.35+crashPh*.04);
+  } else {ctx.translate(cx,gAtX-20);}
+  ctx.beginPath();ctx.ellipse(0,20,16,4,0,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,.2)';ctx.fill();
+  ctx.fillStyle='#EF9F27';rrx(ctx,-22,-13,44,17,5);ctx.fill();ctx.strokeStyle='#BA7517';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='rgba(180,220,255,.45)';rrx(ctx,-8,-11,13,6,2);ctx.fill();
+  [-11,11].forEach(wx=>{ctx.beginPath();ctx.arc(wx,6,7,0,Math.PI*2);ctx.fillStyle='#2A2118';ctx.fill();ctx.beginPath();ctx.arc(wx,6,3,0,Math.PI*2);ctx.fillStyle='#8A7E6A';ctx.fill();});
+  ctx.strokeStyle='#BA7517';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(4,-13);ctx.lineTo(4,-24);ctx.stroke();ctx.beginPath();ctx.moveTo(4,-24);ctx.lineTo(12,-19);ctx.stroke();ctx.beginPath();ctx.arc(12,-19,2,0,Math.PI*2);ctx.fillStyle='#EF9F27';ctx.fill();
+  if(isCrash){
+    // large 💥 emoji with growing size
+    const emojiSz=Math.min(28,12+crashPh*.3);
+    ctx.font=emojiSz+'px sans-serif';ctx.textAlign='center';ctx.fillText('💥',0,-22);
+    if(crashPh>20){ctx.font='10px Noto Sans SC';ctx.fillStyle='rgba(255,80,20,.9)';ctx.fillText('碰撞！',0,12);}
+    if(crashPh>35){ctx.font='bold 11px Noto Sans SC';ctx.fillStyle='rgba(192,84,26,1)';ctx.fillText('未通过测试',0,28);}
+  }
+  else if(testPhase==='done'){ctx.fillStyle='#5DCAA5';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('✓',0,-30);}
+  else if(testPhase==='running'){for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(-13-(i*5)+Math.random()*3,9+Math.random()*4,1.5,0,Math.PI*2);ctx.fillStyle=`rgba(240,153,123,${.5-i*.12})`;ctx.fill();}}
+  ctx.restore();ctx.fillStyle='rgba(255,255,255,.28)';ctx.font='9.5px Noto Sans SC';ctx.textAlign='left';ctx.fillText(testMode==='flat'?'🏜 平地行驶模式':'🪨 起伏地表模式',12,H-10);
+}
+
+// ── build guide ──
+function renderGuide(){
+  const el=document.getElementById('guide-content');
+  if(!selDrive||!selDriven||!selMtype){
+    el.innerHTML=`<div class="no-cfg">⚠️ 请先在第四阶段选定传动方案。<br><br><button class="btn-p" onclick="goStage(3)">← 去第四阶段</button></div>`;return;
+  }
+  const names={belt:'皮带传动',gear:'齿轮传动'},mName=names[selMtype];
+  const ratio=selMtype==='gear'?selDrive.teeth/selDriven.teeth:selDrive.size/selDriven.size;
+  const spd=(MOTOR_RPM*ratio*WHEEL_C/60).toFixed(1);
+  const force=(BASE_F/ratio).toFixed(2);
+  const climbType=ratio<0.7?'增力越障型':ratio>1.4?'高速型':'平衡型';
+
+  // 零件清单
+  const parts=[
+    '车架 × 1',
+    '车轴 × 2',
+    '车轮（直径40mm橡胶车轮）× 4',
+    '带电池盒的N20减速电机（125rpm / 3V）× 1',
+    '5号电池 × 2',
+    `自选主动轮（${selDrive.label}）× 1`,
+    `自选从动轮（${selDriven.label}）× 1`,
+    '车轴固定支架 × 4',
+    '螺丝 × 8',
+    '轴套 × 4',
+  ];
+
+  const modeSteps={
+    belt:[
+      {t:`在电机轴上安装主动皮带轮（${selDrive.label}）`,
+       b:'将主动皮带轮套在电机输出轴上，用轴套固定，确保无打滑。轮槽朝外便于套入皮带。',
+       tip:'💡 皮带槽宽须与皮带宽度匹配。'},
+      {t:`在车轴上安装从动皮带轮（${selDriven.label}）`,
+       b:'将从动皮带轮套在驱动车轴上，用轴套固定，先不套皮带。',
+       tip:'💡 先确认两轮槽在同一平面，再套皮带，否则皮带容易跑偏。'},
+    ],
+    gear:[
+      {t:`在电机轴上安装主动齿轮（${selDrive.label}）`,
+       b:'将主动齿轮套在电机输出轴上，用轴套固定，手动转动确认随轴同步旋转，无打滑。',
+       tip:'💡 模数0.5的齿轮齿形较小，安装时注意不要碰弯齿顶。'},
+      {t:`在车轴上安装从动齿轮（${selDriven.label}）`,
+       b:'将从动齿轮套在驱动车轴上，用轴套固定。',
+       tip:'💡 暂时不要锁死，后续要调整中心距让两齿轮正好咬合。'},
+    ],
+  };
+
+  const steps=[
+    {t:'在电机轴上安装主动轮',
+     b:modeSteps[selMtype][0].b,
+     tip:modeSteps[selMtype][0].tip},
+    {t:'在车轴上安装从动轮',
+     b:modeSteps[selMtype][1].b,
+     tip:modeSteps[selMtype][1].tip},
+    {t:'摆放比对，确定传动机构位置',
+     b:selMtype==='belt'
+       ?'将电机和驱动车轴并排摆放在车架上，使两轮槽在同一平面且间距合适，皮带绷紧后轻弹有弹性感即可。用铅笔在车架上标记电机和车轴固定孔的位置。'
+       :'将电机和驱动车轴并排摆放，使两齿轮的齿面恰好咬合（两轮能顺畅旋转、不跳齿、不卡死）。模数0.5时中心距 ≈ (主动齿数 + 从动齿数) × 0.25 mm。用铅笔标记固定孔位置。',
+     tip:'💡 这一步是关键，位置确定好再固定，省去很多返工时间。'},
+    {t:'固定车轴（含车轴固定支架）',
+     b:'按标记位置，将车轴固定支架用螺丝安装到车架上（每根车轴对应2个固定支架，共4个，8颗螺丝）。注意：安装顺序——先套轴套，再穿车轴，再安装固定支架，最后锁螺丝。',
+     tip:'💡 轴套、车轴、固定支架、车轮的安装顺序很重要，请仔细确认再操作。'},
+    {t:'固定电机',
+     b:'将电机按标记位置固定在车架上。'+( selMtype==='belt'?'套上皮带，微调电机位置使皮带张紧适度。':'确认齿轮咬合顺畅后锁紧电机固定螺丝。'),
+     tip:'💡 固定前先手动拨动传动机构，确认转动顺畅无卡顿。'},
+    {t:'安装车轮',
+     b:'将四个40mm橡胶车轮安装到两根车轴的两端。安装顺序：先套轴套（防止车轮向内滑），再套车轮，再套外侧轴套，最后确认车轮能自由旋转但不会脱落。',
+     tip:'💡 注意左右两侧车轮要对称，否则小车会跑偏。前轴不需要驱动，空转即可。'},
+    {t:'安装电池，通电测试',
+     b:'将2节5号电池装入电池盒（注意正负极方向），先在桌面平地测试：观察小车是否直线行驶、传动机构是否正常运转（参考车速约 '+spd+' cm/s）。再放到模拟火星场地（砾石/凸起地表）进行越障测试。',
+     tip:'💡 如果小车跑偏，检查左右车轮是否对称安装；如果传动打滑，检查皮带张紧度或齿轮咬合是否到位。'},
+    {t:'在工程日志中记录测试表现',
+     b:'用纸质工程日志记录：① 实测车速与仿真对比；② 越障情况（能越/不能越，障碍高度）；③ 遇到的问题（打滑/跑偏/卡顿等）；④ 问题诊断分析；⑤ 改进方案和改进后的测试结果。',
+     tip:'💡 工程日志是工程师的重要习惯——记录问题和改进，才能不断优化方案！'},
+  ];
+
+  const safety=[
+    {type:'warn',icon:'⚡',text:'安装电池前，确认电路连接正确，正负极不能接反，防止短路损坏电机。'},
+    {type:'warn',icon:'🔧',text:'螺丝不要拧得过紧，以免损坏车架或固定支架；但也要确保牢固，防止行驶时松脱。'},
+    {type:'tip',icon:'💡',text:'先组装传动机构并手动测试顺畅，再固定到车架上，避免反复拆装。'},
+    {type:'tip',icon:'📐',text:selMtype==='belt'?'皮带传动：两轮轮槽保持在同一平面，皮带张紧适度（轻弹有弹性感即可）。':'齿轮传动：中心距 ≈ (主动齿数+从动齿数)×0.25mm，两轮咬合后能顺畅旋转。'},
+    {type:'warn',icon:'🔋',text:'3V电源（2节5号电池）与N20电机额定电压匹配，不要使用更高电压，否则可能烧毁电机。'},
+    {type:'tip',icon:'✅',text:'桌面测试通过后再放到模拟火星场地，逐步增加挑战难度。'},
+  ];
+
+  el.innerHTML=`
+  <div class="guide-hd">
+    <div class="gh-title">📋 我的传动方案 · ${climbType}</div>
+    <div style="font-size:12px;opacity:.72;margin-top:.2rem;">${mName}　主动轮 ${selDrive.label} → 从动轮 ${selDriven.label}</div>
+    <div class="badgerow">
+      <span class="bdg bdg-r">${mName}</span>
+      <span class="bdg bdg-a">车速 ${spd} cm/s</span>
+      <span class="bdg bdg-t">拉力 ${force} N</span>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#FFD54F;">
+    <div class="ctitle" style="color:#795548;">⚠️ 搭建前注意事项</div>
+    <div class="safety-grid">${safety.map(s=>`<div class="si si-${s.type}"><span style="font-size:15px;flex-shrink:0;">${s.icon}</span><span>${s.text}</span></div>`).join('')}</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">🔩 零件清单（出发前逐一打勾）</div>
+    ${parts.map((p,i)=>`<label class="pcl" id="pcl${i}" onclick="tpcl(${i})"><input type="checkbox" onclick="event.stopPropagation();tpcl(${i})"> ${p}</label>`).join('')}
+  </div>
+
+  <div class="card">
+    <div class="ctitle">🛠 搭建步骤</div>
+    ${steps.map((s,i)=>`<div class="step-item">
+      <div class="snum">${i===steps.length-1?'✓':i+1}</div>
+      <div class="sbody"><h4>${s.t}</h4><p>${s.b}</p>${s.tip?`<div class="stip">${s.tip}</div>`:''}</div>
+    </div>`).join('')}
+  </div>
+
+  <div class="card" style="border-color:var(--tl);">
+    <div class="ctitle" style="color:var(--teal);">🌟 扩展挑战</div>
+    <p style="font-size:12.5px;color:var(--im);line-height:1.8;">
+      你的方案：${mName}，主动轮 ${selDrive.label} → 从动轮 ${selDriven.label}，车速约 <strong>${spd} cm/s</strong>，拉力约 <strong>${force} N</strong>。<br>
+      完成基础测试后，试着换用不同规格的轮子重新组合，看看哪种方案能在越障和速度之间取得最好的平衡？把你的发现写进工程日志！
+    </p>
+  </div>`;
+}
+function tpcl(i){const el=document.getElementById('pcl'+i);el.classList.toggle('checked',el.querySelector('input').checked);}
+
+// ── init ──
+setTimeout(()=>{resizeLearnCanvases();startLearn('belt');},80);
+setTimeout(()=>{initObs();buildPal('obs');setupClick('obs-cv','obs');},100);
+setTimeout(()=>{initExp();buildPal('exp');setupClick('exp-cv','exp');},120);
+setTimeout(()=>{initVocabDrag();},150);
+window.addEventListener('resize',()=>{resizeLearnCanvases();
+  if(currentStage===1)initObs();
+  if(currentStage===2)initExp();
+  if(currentStage===3){const tc=document.getElementById('test-canvas');tc.width=tc.offsetWidth;drawTest(testProg,testPhase==='crash');}
+});
+
+// ── password gate for stage 3 (index) ──
+const STAGE4_PWD='321';
+let stage4Unlocked=false;
+function showPwdGate(){
+  document.getElementById('pwd-overlay').style.display='flex';
+  setTimeout(()=>document.getElementById('pwd-input').focus(),100);
+}
+function checkPwd(){
+  const val=document.getElementById('pwd-input').value;
+  if(val===STAGE4_PWD){
+    stage4Unlocked=true;
+    document.getElementById('pwd-overlay').style.display='none';
+    proceedToStage3();
+  } else {
+    document.getElementById('pwd-err').textContent='密码错误，请等待老师告诉你正确密码。';
+    document.getElementById('pwd-input').value='';
+  }
+}
+function clearPwdErr(){document.getElementById('pwd-err').textContent='';}
+function proceedToStage3(){
+  // Actually go to stage index 3
+  document.querySelectorAll('.stage').forEach((s,j)=>s.classList.toggle('active',j===3));
+  document.querySelectorAll('.snav').forEach((b,j)=>{b.classList.remove('active','done','locked');if(j===3)b.classList.add('active');else if(doneStages.has(j)&&stageComplete(j))b.classList.add('done');});
+  currentStage=3;doneStages.add(3);
+  initTest();
+}
+</script>
+</body>
+</html>
